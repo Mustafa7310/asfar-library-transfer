@@ -46,7 +46,7 @@ jobs:
           MAX_FILES: ${{ inputs.max_files }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, sys, time, urllib.request
+          import hashlib, json, os, subprocess, sys, time, urllib.request
 
           token = os.environ["BOT_TOKEN"]
           manifest = json.loads(os.environ["MANIFEST_JSON"])[: int(os.environ["MAX_FILES"])]
@@ -58,7 +58,7 @@ jobs:
               req = urllib.request.Request(
                   f"{base}/{method}", data=data,
                   headers={"Content-Type": "application/json"})
-              with urllib.request.urlopen(req, timeout=120) as r:
+              with urllib.request.urlopen(req, timeout=180) as r:
                   return json.load(r)
 
           print("logOut from cloud:", call(cloud, "logOut"))
@@ -68,20 +68,16 @@ jobs:
               results = []
               for item in manifest:
                   info = call(local, "getFile", file_id=item["file_id"])["result"]
-                  # في وضع --local المسار بيبقى مسارًا محليًا على قرص السيرفر
-                  src = info["file_path"]
-                  # في وضع --local بيرجع مسار جوه الحاوية؛ نحوّله لمسار المستضيف تحت botapi-data
-                  if src.startswith("/var/lib/telegram-bot-api/"):
-                      src = os.path.join("botapi-data", src[len("/var/lib/telegram-bot-api/"):])
-                  elif not src.startswith("/"):
-                      src = os.path.join("botapi-data", src)
-                  size = os.path.getsize(src)
-                  digest = hashlib.sha256(open(src, "rb").read()).hexdigest()
+                  cont = info["file_path"]
+                  dest = os.path.join("downloads", item["name"])
+                  # الملف بيتكتب بصلاحيات root جوه الحاوية، فبننسخه بـdocker cp بدل قراءته من المسار المشترك
+                  subprocess.run(["docker", "cp", "botapi:" + cont, dest], check=True)
+                  size = os.path.getsize(dest)
+                  digest = hashlib.sha256(open(dest, "rb").read()).hexdigest()
                   ok = size == item["size_bytes"]
                   print(item["name"], size, "OK" if ok else f"MISMATCH expected {item['size_bytes']}")
                   if not ok:
                       sys.exit(1)
-                  os.replace(src, os.path.join("downloads", item["name"]))
                   results.append({**item, "sha256": digest})
               json.dump(results, open("downloads/results.json", "w"),
                         ensure_ascii=False, indent=1)
