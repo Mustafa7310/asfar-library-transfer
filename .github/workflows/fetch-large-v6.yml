@@ -1,0 +1,108 @@
+# مسودة — ما اتجربتش. تشغيل يدوي فقط، بوت واحد في كل تشغيلة.
+# الأسرار المطلوبة في إعدادات المستودع (Actions secrets):
+#   TELEGRAM_API_ID, TELEGRAM_API_HASH, BOT_TOKEN, MANIFEST_JSON
+# MANIFEST_JSON: [{"name": "...", "size_bytes": 123, "file_id": "..."}]
+name: telegram-large-files-v6
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_files:
+        description: "عدد الملفات في التشغيلة دي (التجربة: 1)"
+        required: true
+        default: "1"
+      release_tag:
+        description: "وسم الـRelease اللي هتترفع عليه الملفات"
+        required: true
+        default: "telegram-large-files"
+      manifest_url:
+        description: "لينك ملف الـmanifest (JSON)"
+        required: true
+        default: "https://muse.ai/files/1515369078317560/1139838922208914/3g3ntqxuuvwwvhbmk7p8zgbt/manifest-22.json"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Start local Bot API server
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          mkdir -p botapi-data downloads
+          docker run -d --name botapi -p 8081:8081 \
+            -e TELEGRAM_API_ID -e TELEGRAM_API_HASH \
+            -e TELEGRAM_LOCAL=1 \
+            -v "$PWD/botapi-data:/var/lib/telegram-bot-api" \
+            aiogram/telegram-bot-api:latest
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8081/ && break || sleep 2
+          done
+
+      - name: Log bot out of cloud, download files, close bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          MANIFEST_URL: ${{ inputs.manifest_url }}
+          MAX_FILES: ${{ inputs.max_files }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys, time, urllib.request
+
+          token = os.environ["BOT_TOKEN"]
+          with urllib.request.urlopen(os.environ["MANIFEST_URL"], timeout=60) as r:
+              manifest = json.loads(r.read().decode("utf-8"))[: int(os.environ["MAX_FILES"])]
+          cloud = f"https://api.telegram.org/bot{token}"
+          local = f"http://127.0.0.1:8081/bot{token}"
+
+          def call(base, method, **params):
+              data = json.dumps(params).encode()
+              req = urllib.request.Request(
+                  f"{base}/{method}", data=data,
+                  headers={"Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  return json.load(r)
+
+          try:
+              print("logOut from cloud:", call(cloud, "logOut"))
+          except Exception as e:
+              # لو البوت مسجّل خروج بالفعل من تشغيلة سابقة، الخطأ هنا متوقع ومش مشكلة
+              print("logOut skipped:", e)
+          time.sleep(5)
+          try:
+              print("getMe local:", call(local, "getMe")["result"]["username"])
+              results = []
+              for idx, item in enumerate(manifest, 1):
+                  info = call(local, "getFile", file_id=item["file_id"])["result"]
+                  cont = info["file_path"]
+                  # أسماء ASCII للملفات على GitHub (gh مش بيمرر العربي)، والاسم الأصلي بيتسجل في results.json
+                  ext = os.path.splitext(item["name"])[1] or ".bin"
+                  asset = "file-%02d%s" % (idx, ext)
+                  dest = os.path.join("downloads", asset)
+                  # الملف بيتكتب بصلاحيات root جوه الحاوية، فبننسخه بـdocker cp بدل قراءته من المسار المشترك
+                  subprocess.run(["docker", "cp", "botapi:" + cont, dest], check=True)
+                  size = os.path.getsize(dest)
+                  digest = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+                  ok = size == item["size_bytes"]
+                  print(item["name"], size, "OK" if ok else f"MISMATCH expected {item['size_bytes']}")
+                  if not ok:
+                      sys.exit(1)
+                  results.append({**item, "asset": asset, "sha256": digest})
+              json.dump(results, open("downloads/results.json", "w"),
+                        ensure_ascii=False, indent=1)
+          finally:
+              # close بيرجع البوت للسحابي (انتظار لحد 10 دقائق بعدها)
+              print("close local:", call(local, "close"))
+          PY
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "${{ inputs.release_tag }}" \
+            --title "Telegram large files" --notes "نقل مرة واحدة" || true
+          gh release upload "${{ inputs.release_tag }}" downloads/* --clobber
