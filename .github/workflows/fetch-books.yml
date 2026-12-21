@@ -1,0 +1,150 @@
+# كتبي: تشغيل يدوي فقط. بوت كتبي (BOOKS_BOT_TOKEN) وملف محاورة النصارى.
+# الفرق عن v6: أي ملف يفشل ما بيوقفش التشغيلة — بيتسجل سببه من رد تليجرام والباقي بيكمّل،
+# واللي نجح بيترفع على الـRelease حتى لو فيه فشل.
+name: telegram-books-large-files
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_files:
+        description: "عدد الملفات في التشغيلة دي"
+        required: true
+        default: "1"
+      release_tag:
+        description: "وسم الـRelease اللي هتترفع عليه الملفات"
+        required: true
+        default: "books-large-files"
+      manifest_url:
+        description: "لينك ملف الـmanifest (JSON)"
+        required: true
+        default: "https://raw.githubusercontent.com/Mustafa7310/asfar-library-transfer/main/manifest-books.json"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Start local Bot API server
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          mkdir -p botapi-data downloads
+          docker run -d --name botapi -p 8081:8081 \
+            -e TELEGRAM_API_ID -e TELEGRAM_API_HASH \
+            -e TELEGRAM_LOCAL=1 \
+            -v "$PWD/botapi-data:/var/lib/telegram-bot-api" \
+            aiogram/telegram-bot-api:latest
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8081/ && break || sleep 2
+          done
+
+      - name: Log bot out of cloud, download files, close bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOOKS_BOT_TOKEN }}
+          MANIFEST_URL: ${{ inputs.manifest_url }}
+          MAX_FILES: ${{ inputs.max_files }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys, time, traceback, urllib.error, urllib.request
+
+          token = os.environ["BOT_TOKEN"]
+          with urllib.request.urlopen(os.environ["MANIFEST_URL"], timeout=60) as r:
+              manifest = json.loads(r.read().decode("utf-8"))[: int(os.environ["MAX_FILES"])]
+          cloud = f"https://api.telegram.org/bot{token}"
+          local = f"http://127.0.0.1:8081/bot{token}"
+
+          def call(base, method, **params):
+              data = json.dumps(params).encode()
+              req = urllib.request.Request(
+                  f"{base}/{method}", data=data,
+                  headers={"Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  return json.load(r)
+
+          def err_body(e):
+              # نص رد تليجرام نفسه، عشان نعرف سبب الرفض بدل تخمينه
+              try:
+                  return e.read().decode("utf-8", "replace")[:800]
+              except Exception:
+                  return repr(e)
+
+          try:
+              print("logOut from cloud:", call(cloud, "logOut"))
+          except Exception as e:
+              print("logOut skipped:", err_body(e))
+          time.sleep(5)
+
+          results, failures = [], []
+          try:
+              print("getMe local:", call(local, "getMe")["result"]["username"])
+              for idx, item in enumerate(manifest, 1):
+                  ext = os.path.splitext(item["name"])[1] or ".bin"
+                  asset = "file-%02d%s" % (idx, ext)
+                  dest = os.path.join("downloads", asset)
+                  try:
+                      info = call(local, "getFile", file_id=item["file_id"])["result"]
+                      cont = info["file_path"]
+                      subprocess.run(["docker", "cp", "botapi:" + cont, dest],
+                                     check=True, capture_output=True)
+                      size = os.path.getsize(dest)
+                      digest = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+                      if size != item["size_bytes"]:
+                          raise RuntimeError(
+                              "MISMATCH got %d expected %d" % (size, item["size_bytes"]))
+                      print(idx, item["name"], size, "OK", flush=True)
+                      results.append({**item, "asset": asset, "sha256": digest,
+                                      "status": "ok"})
+                  except Exception as e:
+                      body = err_body(e) if isinstance(e, urllib.error.HTTPError) else str(e)
+                      print(idx, item["name"], "FAILED:", body, flush=True)
+                      if os.path.exists(dest):
+                          os.remove(dest)
+                      failures.append({"name": item["name"],
+                                       "size_bytes": item["size_bytes"],
+                                       "file_id": item["file_id"],
+                                       "error": body})
+                      continue
+          finally:
+              json.dump({"ok": results, "failed": failures},
+                        open("downloads/results.json", "w"),
+                        ensure_ascii=False, indent=1)
+              print("SUMMARY ok=%d failed=%d" % (len(results), len(failures)), flush=True)
+              try:
+                  print("close local:", call(local, "close"))
+              except Exception as e:
+                  print("close skipped:", err_body(e))
+          PY
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la downloads || true
+          gh release create "${{ inputs.release_tag }}" \
+            --title "Telegram large files" --notes "نقل مرة واحدة" || true
+          shopt -s nullglob
+          files=(downloads/*)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload "${{ inputs.release_tag }}" "${files[@]}" --clobber
+          else
+            echo "nothing to upload"
+          fi
+
+      - name: Show summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = "downloads/results.json"
+          if not os.path.exists(p):
+              print("no results.json"); raise SystemExit(0)
+          d = json.load(open(p))
+          print("OK:", len(d["ok"]), "FAILED:", len(d["failed"]))
+          for f in d["failed"]:
+              print("FAILED", f["name"], f["size_bytes"], f["error"][:300])
+          PY
