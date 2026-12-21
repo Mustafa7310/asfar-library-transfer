@@ -1,0 +1,65 @@
+[
+ {
+  "asset": "ebnmaryam-vb.zip",
+  "book": "ebnmaryam-vb",
+  "parts": [
+   "ebnmaryam-vb.part01",
+   "ebnmaryam-vb.part02",
+   "ebnmaryam-vb.part03",
+   "ebnmaryam-vb.part04"
+  ],
+  "size": 75649513,
+  "sha256": "23cc96d2fd0ad45d616a72b35cfccc5581bbaef83faa5c42ac1159c8f0e752af"
+ },
+ {
+  "asset": "sbeelalislam_site.zip",
+  "book": "sbeelalislam_site",
+  "parts": [
+   "sbeelalislam_site.part01",
+   "sbeelalislam_site.part02"
+  ],
+  "size": 40380766,
+  "sha256": "398d57c41f4ecea12ec2a9cad7efe5b27bc424a4557b92f1f876fc933e68cecd"
+ },
+ {
+  "asset": "Alkhanazeer.zip",
+  "book": "Alkhanazeer",
+  "parts": [
+   "Alkhanazeer.part01",
+   "Alkhanazeer.part02"
+  ],
+  "size": 34793610,
+  "sha256": "65f1b27bb5ac0dd7ef35d62e688afaf72c00e79278cfd1376465c1eb62feb90c"
+ },
+ {
+  "asset": "b2.zip",
+  "book": "موسوعة الحديث",
+  "parts": [
+   "b2-p1",
+   "b2-p2",
+   "b2-p3"
+  ],
+  "size": 63078035,
+  "sha256": "3070d593c3cbd91c8dca3b6a9dbe2c134dc3619455c83edcb425a62d16e79af2"
+ },
+ {
+  "asset": "b3.zip",
+  "book": "تأملات في مخطوطات العهد الجديد",
+  "parts": [
+   "b3-p1",
+   "b3-p2"
+  ],
+  "size": 41646998,
+  "sha256": "24f5e12890c040a616d4b942f90edd9128071fab62088ed534ec22fecc0efcfa"
+ },
+ {
+  "asset": "b6.zip",
+  "book": "كتاب شنوده",
+  "parts": [
+   "b6-p1",
+   "b6-p2"
+  ],
+  "size": 32323391,
+  "sha256": "11da451e79b8ad4c4d75c62b63a4e52554e4683793d2fd9c592c7f1d52c727a5"
+ }
+]
