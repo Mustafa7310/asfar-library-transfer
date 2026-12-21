@@ -70,7 +70,10 @@ jobs:
                   info = call(local, "getFile", file_id=item["file_id"])["result"]
                   # في وضع --local المسار بيبقى مسارًا محليًا على قرص السيرفر
                   src = info["file_path"]
-                  if not src.startswith("/"):
+                  # في وضع --local بيرجع مسار جوه الحاوية؛ نحوّله لمسار المستضيف تحت botapi-data
+                  if src.startswith("/var/lib/telegram-bot-api/"):
+                      src = os.path.join("botapi-data", src[len("/var/lib/telegram-bot-api/"):])
+                  elif not src.startswith("/"):
                       src = os.path.join("botapi-data", src)
                   size = os.path.getsize(src)
                   digest = hashlib.sha256(open(src, "rb").read()).hexdigest()
