@@ -1,0 +1,63 @@
+# يجمّع أجزاء الكتب الكبيرة من release books-parts، يتحقق من الحجم والهاش،
+# وبعدين يرفع الملف النهائي كـasset واحد على نفس الـrelease.
+name: assemble-book-parts
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_url:
+        description: "لينك مانيفست التجميع (JSON)"
+        required: true
+        default: "https://raw.githubusercontent.com/Mustafa7310/asfar-library-transfer/main/assemble-manifest.json"
+      release_tag:
+        description: "الـrelease اللي فيه الأجزاء"
+        required: true
+        default: "books-parts"
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Assemble and verify
+        env:
+          MANIFEST_URL: ${{ inputs.manifest_url }}
+          TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, urllib.request
+          tag=os.environ["TAG"]
+          with urllib.request.urlopen(os.environ["MANIFEST_URL"], timeout=60) as r:
+              man=json.loads(r.read().decode("utf-8"))
+          base="https://github.com/%s/releases/download/%s/" % (os.environ["GH_REPO"], tag)
+          os.makedirs("out", exist_ok=True)
+          results=[]
+          for item in man:
+              dst=os.path.join("out", item["asset"])
+              with open(dst,"wb") as f:
+                  for p in item["parts"]:
+                      url=base+urllib.request.quote(p)
+                      with urllib.request.urlopen(url, timeout=300) as r:
+                          while True:
+                              b=r.read(1<<20)
+                              if not b: break
+                              f.write(b)
+              size=os.path.getsize(dst)
+              sha=hashlib.sha256(open(dst,"rb").read()).hexdigest()
+              ok = (size==item["size"] and sha==item["sha256"])
+              print(item["asset"], size, "OK" if ok else "MISMATCH", flush=True)
+              if ok: results.append(dst)
+              else: os.remove(dst)
+          open("/tmp/ok.txt","w").write("\n".join(results))
+          PY
+          if [ -s /tmp/ok.txt ]; then
+            gh release upload "$TAG" $(cat /tmp/ok.txt) --clobber
+          else
+            echo "nothing verified"
+          fi
