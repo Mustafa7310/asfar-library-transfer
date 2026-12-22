@@ -1,0 +1,45 @@
+# تنظيف مؤقت: مسح كل الـworkflows الانتقالية والـsecrets اللي كانت للترانسفير.
+# بيسيب epub-covers (شغال) ونفسه، وبعد ما يخلص امسحه.
+name: cleanup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete temp workflows and transfer secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/actions/workflows" --paginate -q '.workflows[] | "\(.id) \(.path)"' > /tmp/wf.txt
+          cat /tmp/wf.txt
+          while read id path; do
+            name=$(basename "$path")
+            if [ "$name" = "epub-covers.yml" ] || [ "$name" = "cleanup.yml" ]; then
+              echo "KEEP $name"
+              continue
+            fi
+            if gh api -X DELETE "repos/$GH_REPO/actions/workflows/$id" ; then
+              echo "DELETED $name"
+            else
+              echo "FAILED $name $id"
+            fi
+          done < /tmp/wf.txt
+          for s in TELEGRAM_API_HASH TELEGRAM_API_ID BOT_TOKEN BOOKS_BOT_TOKEN; do
+            if gh api -X DELETE "repos/$GH_REPO/actions/secrets/$s" ; then
+              echo "SECRET_REMOVED $s"
+            else
+              echo "SECRET_FAILED $s"
+            fi
+          done
+          echo "--- remaining workflows ---"
+          gh api "repos/$GH_REPO/actions/workflows" --paginate -q '.workflows[].path'
+          echo "--- remaining secrets ---"
+          gh api "repos/$GH_REPO/actions/secrets" -q '.secrets[].name'
