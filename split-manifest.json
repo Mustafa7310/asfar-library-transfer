@@ -1,0 +1,1382 @@
+[
+ {
+  "id": "book-001",
+  "name": "0الالوهية والتثليث",
+  "size": 794214,
+  "sha256": "47c7c0bde22685f6de4efe7fb8f32fd77a23c80a52827d32fc4496475e5d3318",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0الالوهية والتثليث.zip"
+  }
+ },
+ {
+  "id": "book-002",
+  "name": "0البيان",
+  "size": 783582,
+  "sha256": "1de149727040c6fc2e05f253c245d1d6792cc50948d0ccfb02ddd830ca32df4c",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0البيان.zip"
+  }
+ },
+ {
+  "id": "book-003",
+  "name": "0التأثيرات الوثنية في الديانة المسيحية",
+  "size": 964725,
+  "sha256": "d0ee7f2c1813371a3f29707932fc81e7dd5de237db65124800dfd2b30e8f5a08",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0التأثيرات الوثنية في الديانة المسيحية.zip"
+  }
+ },
+ {
+  "id": "book-004",
+  "name": "0التحريف في كتابهم المقدس",
+  "size": 479360,
+  "sha256": "937047ae2b8fd4c067ee7e9597c210208a63ce6a4ae60977d6bfaede115ee9c5",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0التحريف في كتابهم المقدس.zip"
+  }
+ },
+ {
+  "id": "book-005",
+  "name": "0التحفة المقدسية",
+  "size": 228031,
+  "sha256": "0dfa2617a3f49490f7bfca43ea1095e016417a1af599cee4a5f470f87c3a1755",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0التحفة المقدسية.zip"
+  }
+ },
+ {
+  "id": "book-006",
+  "name": "0التطاوُل على الرّسول  صَلى الله عليْه وسَلم",
+  "size": 409831,
+  "sha256": "573899e4b9c8998f815f56900e2a70fff6028189778f8cee89233bdc41b327d2",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0التطاوُل على الرّسول  صَلى الله عليْه وسَلم.zip"
+  }
+ },
+ {
+  "id": "book-007",
+  "name": "0التعريف بالنصرانية",
+  "size": 64078,
+  "sha256": "5f620a6fab345d4c0f07216e27381dda19696388b92d0be4ca8ee6be04be06f4",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-10.zip",
+   "inner": "0التعريف بالنصرانية.zip"
+  }
+ },
+ {
+  "id": "book-008",
+  "name": "0الجواب الصحيح لمن بدل دين المسيح",
+  "size": 2802589,
+  "sha256": "6bc016b7737c170715c021260a0e3e1167a841362ac6fa845edb1932a921b788",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "0الجواب الصحيح لمن بدل دين المسيح.zip"
+  }
+ },
+ {
+  "id": "book-009",
+  "name": "0الدين الخالص",
+  "size": 2441919,
+  "sha256": "158c1003c21b5d45310783dedd9bd19232ca283656b37c15f61fe9f40bdbc285",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "0الدين الخالص.zip"
+  }
+ },
+ {
+  "id": "book-010",
+  "name": "0الرد على كتاب قراءة نقدية للإسلام",
+  "size": 828797,
+  "sha256": "4e4ffebca55307e973f804d28a74cba9b550af355e013eacc751603bb3b7d924",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0الرد على كتاب قراءة نقدية للإسلام.zip"
+  }
+ },
+ {
+  "id": "book-011",
+  "name": "0الرسول صلى الله عليه وسلم في الدّراسَات الاسْتشرَاقيّة المُنصفة",
+  "size": 824652,
+  "sha256": "73c0d2bb0e1f14a4e9283ed98a2f5facd117c1e5c0e783d7a3db97c3059bc234",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0الرسول صلى الله عليه وسلم في الدّراسَات الاسْتشرَاقيّة المُنصفة.zip"
+  }
+ },
+ {
+  "id": "book-012",
+  "name": "0الصارم المسلول",
+  "size": 1908761,
+  "sha256": "651a05c1fde744182a5068f8839880cd99e582f6f571b511334f9ad2b6fb2b85",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "0الصارم المسلول.zip"
+  }
+ },
+ {
+  "id": "book-013",
+  "name": "0العقـائـد النصـرانيــة",
+  "size": 890890,
+  "sha256": "2efa87c4a44066020f9141c155d520ea8345e19b249e54d4b8a53c411c349fd2",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0العقـائـد النصـرانيــة.zip"
+  }
+ },
+ {
+  "id": "book-014",
+  "name": "0القرآنُ وَنقضُ مَطاعن الرّهْبان",
+  "size": 1820542,
+  "sha256": "6109eb3587f99e8e86e4bd6d153b6e823b42c0fd94f3e3e857f7f73be4a144de",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "0القرآنُ وَنقضُ مَطاعن الرّهْبان.zip"
+  }
+ },
+ {
+  "id": "book-015",
+  "name": "0القول الأقوم في معجزات النبي الأكرم",
+  "size": 1196262,
+  "sha256": "070b7b69a54b083a3f094395800f8843e41be198510d55af01990a6521cb4dda",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0القول الأقوم في معجزات النبي الأكرم.zip"
+  }
+ },
+ {
+  "id": "book-016",
+  "name": "0المثال الأسمى محمد صلى الله عليه وسلم لديدات",
+  "size": 356709,
+  "sha256": "dcef570084ec4682ab7e8d82b2e82b28d6a73d1b5799198b6682c91f81db863f",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0المثال الأسمى محمد صلى الله عليه وسلم لديدات.zip"
+  }
+ },
+ {
+  "id": "book-017",
+  "name": "0المختصر القويم في دَلائل نبُوّة الرّسول الكَريم",
+  "size": 809324,
+  "sha256": "3f65b09a38353e8a560e44465a11e2a38cc2b25038c4733cd60a44e2af873449",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0المختصر القويم في دَلائل نبُوّة الرّسول الكَريم.zip"
+  }
+ },
+ {
+  "id": "book-018",
+  "name": "0المستشرقون والمبشرون في العالم العربي والإسلامي",
+  "size": 335562,
+  "sha256": "5d008f5bc159d7363b9c527f31c6925cb966129a9a187281cde66f4aa5281bf5",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0المستشرقون والمبشرون في العالم العربي والإسلامي.zip"
+  }
+ },
+ {
+  "id": "book-019",
+  "name": "0تعظيم السنة وَمَوقف السّلف ممّن عارَضها أو اسْتهزأ بشَيء منها",
+  "size": 221622,
+  "sha256": "59845bb2522a9796c476679476229a0d2d7a0779f383778aaf2346df8bacba8c",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0تعظيم السنة وَمَوقف السّلف ممّن عارَضها أو اسْتهزأ بشَيء منها.zip"
+  }
+ },
+ {
+  "id": "book-020",
+  "name": "0خواطر أرموشية حول العقيدة المسيحية",
+  "size": 2398336,
+  "sha256": "ec2ecf1bf8d288f9a92605380a741081c316a3ba332a9e82a614e1f5b5869d3f",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "0خواطر أرموشية حول العقيدة المسيحية.zip"
+  }
+ },
+ {
+  "id": "book-021",
+  "name": "0ديـنُ الحـقّ",
+  "size": 541978,
+  "sha256": "b9cb98bafdd043104dacce6b525c24418e2891ae6d3713c0bbef4e911f9b9b2a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0ديـنُ الحـقّ.zip"
+  }
+ },
+ {
+  "id": "book-022",
+  "name": "0رد السهام عن الأنبياء الأعلام",
+  "size": 2436199,
+  "sha256": "abd75eb26c3882e7cd8aa225a750585f00fd31717b9a16f0aa3f14c152707ee0",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "0رد السهام عن الأنبياء الأعلام.zip"
+  }
+ },
+ {
+  "id": "book-023",
+  "name": "0سر الإفخارستيا",
+  "size": 4162484,
+  "sha256": "b683fed34cc18d57bf34548235ef1f867b4d92e9518e678f208bf53482771e15",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-04.zip",
+   "inner": "0سر الإفخارستيا.zip"
+  }
+ },
+ {
+  "id": "book-024",
+  "name": "0شبهات حول السنة النبوية",
+  "size": 549850,
+  "sha256": "d860d93ba1eb6b1df39a2db3b5b77428de19c2c8d69179ba38bbc85a47eb491d",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0شبهات حول السنة النبوية.zip"
+  }
+ },
+ {
+  "id": "book-025",
+  "name": "0شروط لا إلَهَ إلا الله",
+  "size": 349117,
+  "sha256": "1b688434aac9bc56a2d93426e89f1b32c62bbfc600300ed1b6a9cd87d79bd6e3",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0شروط لا إلَهَ إلا الله.zip"
+  }
+ },
+ {
+  "id": "book-026",
+  "name": "0شريعَة القرْآن من دَلائل إعْجازه",
+  "size": 317639,
+  "sha256": "b57ae4c3656bab9a56257eb0644104ff029a73136ba4dbef025534adea1f366a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0شريعَة القرْآن من دَلائل إعْجازه.zip"
+  }
+ },
+ {
+  "id": "book-027",
+  "name": "0عصمة رسول الله",
+  "size": 879119,
+  "sha256": "04f2f552c0acdc83a09fec5be045dee2fe911dc0a1e84c7d352d4bcc50bad4cf",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0عصمة رسول الله.zip"
+  }
+ },
+ {
+  "id": "book-028",
+  "name": "0في بيان حال الإنجيل والمسيح",
+  "size": 485602,
+  "sha256": "8a0edc4d8b9e8bc21b5275865e1bffa705019975216ffa998b473d1f90a83546",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0في بيان حال الإنجيل والمسيح.zip"
+  }
+ },
+ {
+  "id": "book-029",
+  "name": "0كتاب الرد على الانجيل",
+  "size": 1541929,
+  "sha256": "0f5a8dabb11795837810e190d39d6c28c315e8cce3debcef3ccb6b12dc5aedfe",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0كتاب الرد على الانجيل.zip"
+  }
+ },
+ {
+  "id": "book-030",
+  "name": "0لماذا أسْلمَ هؤلاء",
+  "size": 2044727,
+  "sha256": "a85101d4fda340529f01f078ed575d70c8edc23356a06acc6a183765f4c918ff",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "0لماذا أسْلمَ هؤلاء.zip"
+  }
+ },
+ {
+  "id": "book-031",
+  "name": "0لندع الأنجيل يتحدث",
+  "size": 612935,
+  "sha256": "a9a4a642e0250d057ad57a603fa227576cd8c0b77af84be279638cd80e147951",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0لندع الأنجيل يتحدث.zip"
+  }
+ },
+ {
+  "id": "book-032",
+  "name": "0مقالات الدكتور شريف حمدي",
+  "size": 1698801,
+  "sha256": "8862cd230e15041c60c05d86949c8a2c47d5873d4f0d9768e3d9f3a3a32d09d0",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "0مقالات الدكتور شريف حمدي.zip"
+  }
+ },
+ {
+  "id": "book-033",
+  "name": "0موسوعة الأدْيان والمَذاهب المُعاصرَة",
+  "size": 752027,
+  "sha256": "17159238d60a5d9d9893d02f736d490a8db5e93edefb5f02a9c00a7806042f29",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0موسوعة الأدْيان والمَذاهب المُعاصرَة.zip"
+  }
+ },
+ {
+  "id": "book-034",
+  "name": "0مُحاضرات في النصْرانيّة",
+  "size": 526111,
+  "sha256": "9704a65a03624bdde0a2034867e705f49dc3559fafd789097c95e47d3be07204",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0مُحاضرات في النصْرانيّة.zip"
+  }
+ },
+ {
+  "id": "book-035",
+  "name": "0نداءٌ إلى الفاتيكان راجعوا أسْفاركم المُقدّسَة",
+  "size": 236973,
+  "sha256": "cd3187ef988da8bc1f24dbef80af66b3de694a6da88b291cb475ead74e0c8cc7",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0نداءٌ إلى الفاتيكان راجعوا أسْفاركم المُقدّسَة.zip"
+  }
+ },
+ {
+  "id": "book-036",
+  "name": "0ولا تقولوا ثلاثة",
+  "size": 485842,
+  "sha256": "fd8193b11480cb370c51c2253e7b7793d60da39d49ab30c233d54a7fe42d10f3",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0ولا تقولوا ثلاثة.zip"
+  }
+ },
+ {
+  "id": "book-037",
+  "name": "0وما قتلوه وما صلبوه",
+  "size": 677188,
+  "sha256": "eead190a2ca0ec1c28161b14177ebc90af2191309edc14dd7cd171e2547f0360",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "0وما قتلوه وما صلبوه.zip"
+  }
+ },
+ {
+  "id": "book-038",
+  "name": "3arab-daniel",
+  "size": 2666705,
+  "sha256": "39b055951fc21dcfc7498c731bf712ec1dcf9cc3c5999a4269d90662fc7dfdf0",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "3arab-daniel.zip"
+  }
+ },
+ {
+  "id": "book-039",
+  "name": "3arab-mythology",
+  "size": 8511462,
+  "sha256": "374592dd5f9038ea72b601421326f984986bd3fd597e9730fb13b8bd8a4d98cb",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-03.zip",
+   "inner": "3arab-mythology.zip"
+  }
+ },
+ {
+  "id": "book-040",
+  "name": "3arab_jn-1-1",
+  "size": 2606881,
+  "sha256": "175099531d341f079f358e4b6cf3213c81b12e78882d7402e147e3a23c740a5a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "3arab_jn-1-1.zip"
+  }
+ },
+ {
+  "id": "book-041",
+  "name": "Algawap",
+  "size": 2787679,
+  "sha256": "858cb3b59d50ad42c54889b391615c36332374aea3d025736a52caf25051dfc4",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "Algawap.zip"
+  }
+ },
+ {
+  "id": "book-042",
+  "name": "Alkabossahabah",
+  "size": 290617,
+  "sha256": "9efe75ff1642f3d5fd2f003e3571ebff8a50116be44fa7c07220cf5100fb5487",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "Alkabossahabah.zip"
+  }
+ },
+ {
+  "id": "book-043",
+  "name": "Alkhanazeer",
+  "size": 34793610,
+  "sha256": "65f1b27bb5ac0dd7ef35d62e688afaf72c00e79278cfd1376465c1eb62feb90c",
+  "src": {
+   "kind": "release",
+   "tag": "books-parts",
+   "asset": "Alkhanazeer.zip"
+  }
+ },
+ {
+  "id": "book-044",
+  "name": "Ava Tony - مخطوطات الكتاب المقدس",
+  "size": 13393750,
+  "sha256": "3f0cf8cee16ebf4e998b71179623d23cd29b1d25d62502f23aed4a9b017515a4",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-01.zip",
+   "inner": "Ava Tony - مخطوطات الكتاب المقدس.zip"
+  }
+ },
+ {
+  "id": "book-045",
+  "name": "NA27-GNT-CA",
+  "size": 13014118,
+  "sha256": "f0a0604a2b7053dbc6afede918e285ec63c5f26ed77935e4c51c86dff443fe08",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-02.zip",
+   "inner": "NA27-GNT-CA.zip"
+  }
+ },
+ {
+  "id": "book-046",
+  "name": "NT-ANF",
+  "size": 2547319,
+  "sha256": "a3552f8392e14ff937504d09eba2dead4f7b424814b16c2cca272fb4be9d91eb",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "NT-ANF.zip"
+  }
+ },
+ {
+  "id": "book-047",
+  "name": "bible alteration evidences",
+  "size": 631656,
+  "sha256": "4924562bb7fa14c1a9eda76a7a2625d06c456461d87b64e84b2c38f4ff30292d",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "bible alteration evidences.zip"
+  }
+ },
+ {
+  "id": "book-048",
+  "name": "ebnmaryam-vb",
+  "size": 75649513,
+  "sha256": "23cc96d2fd0ad45d616a72b35cfccc5581bbaef83faa5c42ac1159c8f0e752af",
+  "src": {
+   "kind": "release",
+   "tag": "books-parts",
+   "asset": "ebnmaryam-vb.zip"
+  }
+ },
+ {
+  "id": "book-049",
+  "name": "halimo",
+  "size": 960380,
+  "sha256": "594240e95e0b7570a88d425745de0d734ab4affb851aaa774b307a2db820204f",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "halimo.zip"
+  }
+ },
+ {
+  "id": "book-050",
+  "name": "sbeelalislam_site",
+  "size": 40380766,
+  "sha256": "398d57c41f4ecea12ec2a9cad7efe5b27bc424a4557b92f1f876fc933e68cecd",
+  "src": {
+   "kind": "release",
+   "tag": "books-parts",
+   "asset": "sbeelalislam_site.zip"
+  }
+ },
+ {
+  "id": "book-051",
+  "name": "seeds-3arab",
+  "size": 2607237,
+  "sha256": "95ac79bc49aac2a255f20028b32c019f4d1843fe48817c9e01b9cebdcc2b8700",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "seeds-3arab.zip"
+  }
+ },
+ {
+  "id": "book-052",
+  "name": "أجنحة المكر الثلاثة",
+  "size": 1498475,
+  "sha256": "e4cce491a9a4e06a1facb7cc1d9078dec9ad70e0351c13f113052e44571143ff",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "أجنحة المكر الثلاثة.zip"
+  }
+ },
+ {
+  "id": "book-053",
+  "name": "أحكام التعامل مع غير المسلمين",
+  "size": 287213,
+  "sha256": "b0f1060dac3c9e417c17f6016fd06864ae12aa5125fe80e0442cb3ee7b763a86",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "أحكام التعامل مع غير المسلمين.zip"
+  }
+ },
+ {
+  "id": "book-054",
+  "name": "أعرف الاسلام",
+  "size": 327434,
+  "sha256": "ce73245c5d67d251ea03d412afcd2f080094b366eb75900137e2265502a0a1b6",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "أعرف الاسلام.zip"
+  }
+ },
+ {
+  "id": "book-055",
+  "name": "ألوهية المسيح",
+  "size": 306272,
+  "sha256": "620718f6bb5eea919e08dd889232edf8ca2d93148f4343fee76b4708d79bdc2d",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "ألوهية المسيح.zip"
+  }
+ },
+ {
+  "id": "book-056",
+  "name": "أنا الألف والياء",
+  "size": 1893885,
+  "sha256": "2deb23f8d7a9ae0677a74f853f13218cee30179785067a3c6ca9d544e7a8d073",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "أنا الألف والياء.zip"
+  }
+ },
+ {
+  "id": "book-057",
+  "name": "الآدله القاطعه على ان الكتاب المقدس  ليس كلام الله",
+  "size": 306750,
+  "sha256": "a91f7c006d82eb099dda373e261fe920e235843c8f0fb34be6bb341a26a008e5",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "الآدله القاطعه على ان الكتاب المقدس  ليس كلام الله.zip"
+  }
+ },
+ {
+  "id": "book-058",
+  "name": "الأخلاق",
+  "size": 2386951,
+  "sha256": "c4ffad010949e5f2a2828ddcaa4d96f68290de8c658ee788c3fb67cc796e084a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "الأخلاق.zip"
+  }
+ },
+ {
+  "id": "book-059",
+  "name": "الإسلام والحقيقة أين دين الحق",
+  "size": 221159,
+  "sha256": "d1267ea3710eac8bea97d243ed201ef5cffd6368db5d4eda6b6334c933f8c0cd",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-10.zip",
+   "inner": "الإسلام والحقيقة أين دين الحق.zip"
+  }
+ },
+ {
+  "id": "book-060",
+  "name": "الإنجيل قادني للإسلام",
+  "size": 192676,
+  "sha256": "42611de6fbaf38d2ec106e42458b890bdfe71e882f47759badd01cf598088ca9",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-10.zip",
+   "inner": "الإنجيل قادني للإسلام.zip"
+  }
+ },
+ {
+  "id": "book-061",
+  "name": "الإنجيل والصليب",
+  "size": 753700,
+  "sha256": "b67177ab66f7b091540a962e0c11348adb8c572c6bd88f4bb747977aaa5a06c5",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "الإنجيل والصليب.zip"
+  }
+ },
+ {
+  "id": "book-062",
+  "name": "الاختلافات في الكتاب المقدس",
+  "size": 649371,
+  "sha256": "62b251b2dbaa87a4ebb97186cb5affe1fd1f15dc2ca7afae2feac6213e45b0a5",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "الاختلافات في الكتاب المقدس.zip"
+  }
+ },
+ {
+  "id": "book-063",
+  "name": "الاساطير فى الكتاب المقدس",
+  "size": 6701691,
+  "sha256": "fedd40bdb7ed587aadbffcccb44cf06fe88011ea5a7a33d3d248507c47010b48",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-03.zip",
+   "inner": "الاساطير فى الكتاب المقدس.zip"
+  }
+ },
+ {
+  "id": "book-064",
+  "name": "الالوهية والتثليث",
+  "size": 794075,
+  "sha256": "4387ff76e09e058fc5a60bcf342a983edd1826233542f6b63138ea3ab5c365b3",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "الالوهية والتثليث.zip"
+  }
+ },
+ {
+  "id": "book-065",
+  "name": "التاثيرا الوثنيه",
+  "size": 961579,
+  "sha256": "bbea04a84a64c0eecc35ed6b9c4aa86c650bfbe690e30b830b3b8bba99b6db53",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "التاثيرا الوثنيه.zip"
+  }
+ },
+ {
+  "id": "book-066",
+  "name": "التلمود تاريخه وتعاليمُه",
+  "size": 342974,
+  "sha256": "c50994f5a901e0360138cc3f97f2f9c002ba82fdf95447ecf97f6eae4238604e",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "التلمود تاريخه وتعاليمُه.zip"
+  }
+ },
+ {
+  "id": "book-067",
+  "name": "التوحيد والتثليث",
+  "size": 441551,
+  "sha256": "11a75d1192bba746c8313023b30046bb5e137bfecbd17bed0a81d5274a281520",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "التوحيد والتثليث.zip"
+  }
+ },
+ {
+  "id": "book-068",
+  "name": "الجامع",
+  "size": 3405457,
+  "sha256": "8079bea4a5e1b8152dab6f1edd28f0514d786415394ed801476831015f5cfe66",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "الجامع.zip"
+  }
+ },
+ {
+  "id": "book-069",
+  "name": "الجواب الصحيح لمن بدل دين المسيح",
+  "size": 2802306,
+  "sha256": "595c26e28e4d6860ff0460e619559e431a56bd30611868b9285eccac5327aa3b",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "الجواب الصحيح لمن بدل دين المسيح.zip"
+  }
+ },
+ {
+  "id": "book-070",
+  "name": "الحرب المقدسه",
+  "size": 2994962,
+  "sha256": "241f67a50da8094546f4dc679065f1c63ccaf12b7e9a01e7ba9cfe2d3e00f48a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "الحرب المقدسه.zip"
+  }
+ },
+ {
+  "id": "book-071",
+  "name": "الرد على الشبهات",
+  "size": 1892939,
+  "sha256": "dd2e9612ed271ca17db94e6823ddbf714e161372719b3eb1450764c083dd64b5",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "الرد على الشبهات.zip"
+  }
+ },
+ {
+  "id": "book-072",
+  "name": "الرد على حلقة من محمد ( صلى الله عليه و سلم ) من برنامج فى الصميم",
+  "size": 2809257,
+  "sha256": "477f0bdb457c6817fffebfd1c008261591a2176a1ccdf1556631226af94d0696",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "الرد على حلقة من محمد ( صلى الله عليه و سلم ) من برنامج فى الصميم.zip"
+  }
+ },
+ {
+  "id": "book-073",
+  "name": "الردود المفحمة على ألوهية المسيح المبهمة",
+  "size": 2229335,
+  "sha256": "ce1f33a3341f0c376dc612040ed311230883175b23f45715ca05055cacf8d451",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "الردود المفحمة على ألوهية المسيح المبهمة.zip"
+  }
+ },
+ {
+  "id": "book-074",
+  "name": "الرسول الأعظم لديدات",
+  "size": 331340,
+  "sha256": "8ea7207e55f50cc94f7d4170278ec1f3af6709e85ae134ec330d74edc558250c",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "الرسول الأعظم لديدات.zip"
+  }
+ },
+ {
+  "id": "book-075",
+  "name": "الرسول صلى الله عليه وسلم في الدّراسَات الاسْتشرَاقيّة المُنصفة",
+  "size": 824534,
+  "sha256": "feb5b9f3fa4b5a9beeb8c8b60fdd068d0673cec6fe4515bb40d5ed85517506fd",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "الرسول صلى الله عليه وسلم في الدّراسَات الاسْتشرَاقيّة المُنصفة.zip"
+  }
+ },
+ {
+  "id": "book-076",
+  "name": "السنة النبوية",
+  "size": 336946,
+  "sha256": "175c552ee6248a1f9253b641a9430378c23c276e919c9c9625f875c04493d50c",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "السنة النبوية.zip"
+  }
+ },
+ {
+  "id": "book-077",
+  "name": "السيف والاسلام",
+  "size": 731748,
+  "sha256": "a7354d14ff324b861c3d7966dfbb4e95c51afe95c8ebb361de52d2ff0995cfe3",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "السيف والاسلام.zip"
+  }
+ },
+ {
+  "id": "book-078",
+  "name": "الفقه الميسر",
+  "size": 2440949,
+  "sha256": "a3b5cc2eebb568c763e2fcd2a2d049a26d451512848eaf631db7d5d26d6135f2",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "الفقه الميسر.zip"
+  }
+ },
+ {
+  "id": "book-079",
+  "name": "الكذاب",
+  "size": 993768,
+  "sha256": "7fb7a8c58615b819359d66a3555ca767bc3747d0e3d087f9b4a1e42a513a8f95",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "الكذاب.zip"
+  }
+ },
+ {
+  "id": "book-080",
+  "name": "المخطوطات نسخ أم أقانيم ؟ الجزء الأول",
+  "size": 3566438,
+  "sha256": "d0a1d1f235b0f3695e7966654a2ed14032a84ea129f6806937685594322e6aab",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-04.zip",
+   "inner": "المخطوطات نسخ أم أقانيم ؟ الجزء الأول.zip"
+  }
+ },
+ {
+  "id": "book-081",
+  "name": "المخطوطات نسخ أم أقانيم ؟ الجزء الثاني",
+  "size": 2228444,
+  "sha256": "62548663cd1d2e4d1e075baa91f33e26949934c92a21724fc12b3cb551594e54",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "المخطوطات نسخ أم أقانيم ؟ الجزء الثاني.zip"
+  }
+ },
+ {
+  "id": "book-082",
+  "name": "المُعْجزة الكبْرَى القرْآن",
+  "size": 1316537,
+  "sha256": "c2680d639613b2abd4e22b310a239327320b58e73693d1527fe1df79d33c4283",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "المُعْجزة الكبْرَى القرْآن.zip"
+  }
+ },
+ {
+  "id": "book-083",
+  "name": "الوثنيه",
+  "size": 960236,
+  "sha256": "18bcee370fff8d1b0d83a35682bed56f3dfa30664853891326c49f4e75ffda9b",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "الوثنيه.zip"
+  }
+ },
+ {
+  "id": "book-084",
+  "name": "الوهية المسيح",
+  "size": 283364,
+  "sha256": "0dd93a52a32dbd65c63c6820f851e1ac23497f08e2d64ed869cd58d99fcccd86",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "الوهية المسيح.zip"
+  }
+ },
+ {
+  "id": "book-085",
+  "name": "بحوث في التوراة والانجيل",
+  "size": 434168,
+  "sha256": "11b9ff5bded8720b30a5c81919c5bb83180df4babe9fa7b8f33fcafa2becf66a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "بحوث في التوراة والانجيل.zip"
+  }
+ },
+ {
+  "id": "book-086",
+  "name": "بولس الفريسي مبدل دين المسيح",
+  "size": 253976,
+  "sha256": "30ff37a8a8063d03f4c2a0b8aa2be0a87365ac38aaa5927dea5c997afee813ab",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "بولس الفريسي مبدل دين المسيح.zip"
+  }
+ },
+ {
+  "id": "book-087",
+  "name": "بولس و أثره في النصرانية",
+  "size": 381164,
+  "sha256": "fec490be37aab8901dc7595feeb5aa8ddf12ebd0300bf09a55f55681542fa302",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "بولس و أثره في النصرانية.zip"
+  }
+ },
+ {
+  "id": "book-088",
+  "name": "تأملات في مخطوطات العهد الجديد",
+  "size": 41646998,
+  "sha256": "24f5e12890c040a616d4b942f90edd9128071fab62088ed534ec22fecc0efcfa",
+  "src": {
+   "kind": "release",
+   "tag": "books-parts",
+   "asset": "b3.zip"
+  }
+ },
+ {
+  "id": "book-089",
+  "name": "تحريف أقوال يسوع",
+  "size": 1796979,
+  "sha256": "91346822092040e066a5716184e18e30c0d97418b3ca86d88fc9ce4bd97a3a5d",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "تحريف أقوال يسوع.zip"
+  }
+ },
+ {
+  "id": "book-090",
+  "name": "تخجيل من حرف التوراة والإنجيل",
+  "size": 1796651,
+  "sha256": "c7fb4050d219faf2625b76041f9d93d0b7a46806b7e2a26bf3030791837cc6c1",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "تخجيل من حرف التوراة والإنجيل.zip"
+  }
+ },
+ {
+  "id": "book-091",
+  "name": "ثم شتان دراسة منهجية في مقارنة الأديان",
+  "size": 2332268,
+  "sha256": "a2f98ce01fb38504ea71a828f6bd15214495d2ac09c6d14423c761a3c6ad5e55",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "ثم شتان دراسة منهجية في مقارنة الأديان.zip"
+  }
+ },
+ {
+  "id": "book-092",
+  "name": "ثم يقولون هذا من عند الله - محمود سعد مهران",
+  "size": 4221436,
+  "sha256": "b8dccded723b0fcf9fbb57d46fb881cc5b301a9f784bf0f70a2948e5eb73dc7a",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-04.zip",
+   "inner": "ثم يقولون هذا من عند الله - محمود سعد مهران.zip"
+  }
+ },
+ {
+  "id": "book-093",
+  "name": "جمع القرآن",
+  "size": 764021,
+  "sha256": "14b5d4d52b2a21ee72281215be50c3ebaef61eacbb20af2d6c50734460956d42",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "جمع القرآن.zip"
+  }
+ },
+ {
+  "id": "book-094",
+  "name": "جمع القران في مراحله التاريخية من العصر النبوي إلى العصر الحديث",
+  "size": 733999,
+  "sha256": "fd5a790e4f2515a9e7804c4190420635af3f06bae448a637a55366e8ba1e23de",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "جمع القران في مراحله التاريخية من العصر النبوي إلى العصر الحديث.zip"
+  }
+ },
+ {
+  "id": "book-095",
+  "name": "حيرة الحيارى بين اليهود و النصارى و قالت اليهود و قالت النصارى!",
+  "size": 5202199,
+  "sha256": "7357b67d831b6519702d9561d350ffb77c12f209abd4fa843b25ef6c56ad0fe8",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-04.zip",
+   "inner": "حيرة الحيارى بين اليهود و النصارى و قالت اليهود و قالت النصارى!.zip"
+  }
+ },
+ {
+  "id": "book-096",
+  "name": "خمسون بشارة بالنبي صلى الله عليه وسلم في الكتاب المقدس",
+  "size": 802992,
+  "sha256": "4b2caf2bb728275cd88248bb1f30f369917b1c3ea474909818c2a85a10d2e2a7",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "خمسون بشارة بالنبي صلى الله عليه وسلم في الكتاب المقدس.zip"
+  }
+ },
+ {
+  "id": "book-097",
+  "name": "دلا ئل النبوه",
+  "size": 1077567,
+  "sha256": "a9942332f92900a7d16fd48c29df5f7ddbca0305f5c3566ea66867b6804b1b4d",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "دلا ئل النبوه.zip"
+  }
+ },
+ {
+  "id": "book-098",
+  "name": "دلائل تحريف الكتاب المقدس - من الذي حرف الكتاب ؟ - الدكتور شريف سالم",
+  "size": 645733,
+  "sha256": "10a05e27bb0dbe5404787331a6eff7397c131e395508a5df157dd0e9deb73193",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "دلائل تحريف الكتاب المقدس - من الذي حرف الكتاب ؟ - الدكتور شريف سالم.zip"
+  }
+ },
+ {
+  "id": "book-099",
+  "name": "دلائل تحريف الكتاب المقدس- كل الأجزاء في كتاب الكتروني",
+  "size": 642479,
+  "sha256": "812e9bb7cf24d264a5303ce38d72dc147abd031e5748e33a89dc92f4f7e3984c",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "دلائل تحريف الكتاب المقدس- كل الأجزاء في كتاب الكتروني.zip"
+  }
+ },
+ {
+  "id": "book-100",
+  "name": "ديـنُ الحـقّ",
+  "size": 541892,
+  "sha256": "30788b671c2553eb0fc0e7e57b0be74f4e24057c0f68624c7f010d789b107691",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "ديـنُ الحـقّ.zip"
+  }
+ },
+ {
+  "id": "book-101",
+  "name": "رد السهام عن خير الأنام",
+  "size": 7547210,
+  "sha256": "792b842cf134e7b7653d3c5ac28a750a24ac4544610b024826e84951ae0ef942",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-03.zip",
+   "inner": "رد السهام عن خير الأنام.zip"
+  }
+ },
+ {
+  "id": "book-102",
+  "name": "سلسلة ولا يزال التحريف مستمراً",
+  "size": 918588,
+  "sha256": "6b4bbaf632c671f49efd4dd3d05ef8f0d7e7667586c94e1710b618bcc2158a2a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "سلسلة ولا يزال التحريف مستمراً.zip"
+  }
+ },
+ {
+  "id": "book-103",
+  "name": "شبهات لمعاذ",
+  "size": 4322644,
+  "sha256": "445a3d0573ccb41b75aacfa841235e744f808bc1c85341bdf816b444d2c7b4c7",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-04.zip",
+   "inner": "شبهات لمعاذ.zip"
+  }
+ },
+ {
+  "id": "book-104",
+  "name": "شبهات وردود",
+  "size": 290433,
+  "sha256": "61d5b9e643a6533fee1e2ba739e72dcaf2c4797ed5ac74c729a76638c785048b",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "شبهات وردود.zip"
+  }
+ },
+ {
+  "id": "book-105",
+  "name": "عصير الكتب 28-4-2014",
+  "size": 537077,
+  "sha256": "bc9e9631d22d29203c19e126048494e1020e8ce42bfb4d242e3845d20a6a0b33",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "عصير الكتب 28-4-2014.zip"
+  }
+ },
+ {
+  "id": "book-106",
+  "name": "عقيدة أهل السنة والجماعة",
+  "size": 40453,
+  "sha256": "e866a0e940d6e76fd987be630d50257cc04fe2e08dd1d5a5e4a86b02c77836c8",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-10.zip",
+   "inner": "عقيدة أهل السنة والجماعة.zip"
+  }
+ },
+ {
+  "id": "book-107",
+  "name": "عقيدة الخطيئة الأولى وفداء الصليب",
+  "size": 899588,
+  "sha256": "b31bf2b14deaa18d44fc7eb6675b63dfbe9c64d2a266187c72f15706c8e3b338",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "عقيدة الخطيئة الأولى وفداء الصليب.zip"
+  }
+ },
+ {
+  "id": "book-108",
+  "name": "علم الآثار يثبت تحريف الكتاب - سفر دانيال",
+  "size": 2678803,
+  "sha256": "497324d96ca3f71cff757fd6b4e4bb50c126edb7620e4752922349fd5e9e4367",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678411/books-bundle-06.zip",
+   "inner": "علم الآثار يثبت تحريف الكتاب - سفر دانيال.zip"
+  }
+ },
+ {
+  "id": "book-109",
+  "name": "علم اللاهوت الدفاعى",
+  "size": 2075468,
+  "sha256": "12d72c73f2845eb3c51990e39e6cb7049642acd3a879718c4c05ab7e2ae1847e",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "علم اللاهوت الدفاعى.zip"
+  }
+ },
+ {
+  "id": "book-110",
+  "name": "عيسى عبدالله",
+  "size": 1018568,
+  "sha256": "928ef2e61b096720a0fa711d4a29b28b99dd4d020a7158fe6a8fa505b2ef6fb1",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "عيسى عبدالله.zip"
+  }
+ },
+ {
+  "id": "book-111",
+  "name": "قل هاتوا برهانكم إن كنتم صادقين",
+  "size": 744766,
+  "sha256": "1baf336e3db66d27cb085a7c77e77780c36619897a650a2e0305bef27856c20a",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "قل هاتوا برهانكم إن كنتم صادقين.zip"
+  }
+ },
+ {
+  "id": "book-112",
+  "name": "كتاب شنوده",
+  "size": 32323391,
+  "sha256": "11da451e79b8ad4c4d75c62b63a4e52554e4683793d2fd9c592c7f1d52c727a5",
+  "src": {
+   "kind": "release",
+   "tag": "books-parts",
+   "asset": "b6.zip"
+  }
+ },
+ {
+  "id": "book-113",
+  "name": "كتب الدكتور حبيب عبد الملك-مهم جدا",
+  "size": 2293609,
+  "sha256": "a45ef5f9ba3b3c4ea4c22867d839916d11c3e1b363078b6ce480817d9d31dbef",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678425/books-bundle-07.zip",
+   "inner": "كتب الدكتور حبيب عبد الملك-مهم جدا.zip"
+  }
+ },
+ {
+  "id": "book-114",
+  "name": "للرد على غير المسلمين",
+  "size": 3451627,
+  "sha256": "688e05963e030c42956bd3c2da2d766871671a9d9110539781e5fb01a8f7f35c",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "للرد على غير المسلمين.zip"
+  }
+ },
+ {
+  "id": "book-115",
+  "name": "محمد في الكتاب المقدس",
+  "size": 478860,
+  "sha256": "e05e6d0188e59823334f4645824475df3b1e28428c68810505c5f55b7b5f2c88",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "محمد في الكتاب المقدس.zip"
+  }
+ },
+ {
+  "id": "book-116",
+  "name": "مريم ابنة عمران بين اليهودية والمسيحية والإسلام",
+  "size": 278113,
+  "sha256": "0a96b170bea8e0af3f98de052a0639fb1bfd9f14ae5f9dbb3594f14cff66cd90",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "مريم ابنة عمران بين اليهودية والمسيحية والإسلام.zip"
+  }
+ },
+ {
+  "id": "book-117",
+  "name": "معجزات يسوع",
+  "size": 1101178,
+  "sha256": "76c3ae1da31f046697e526f0dd6d2f43dbc2240561879663d6f6cd9d89a5faa1",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "معجزات يسوع.zip"
+  }
+ },
+ {
+  "id": "book-118",
+  "name": "معجم اللاهوت الكتابى",
+  "size": 3514477,
+  "sha256": "5b461001f7a4586f406a8fdbfc833ac4873da16c58207f55efbe2b801e4db9a8",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678404/books-bundle-05.zip",
+   "inner": "معجم اللاهوت الكتابى.zip"
+  }
+ },
+ {
+  "id": "book-119",
+  "name": "مقالات الدكتور شريف حمدي",
+  "size": 1698629,
+  "sha256": "9529d0247442419bb35c59b1106595a81f24116895965a4392c670ca873a21a6",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678450/books-bundle-08.zip",
+   "inner": "مقالات الدكتور شريف حمدي.zip"
+  }
+ },
+ {
+  "id": "book-120",
+  "name": "موسوعة الحديث",
+  "size": 63078035,
+  "sha256": "3070d593c3cbd91c8dca3b6a9dbe2c134dc3619455c83edcb425a62d16e79af2",
+  "src": {
+   "kind": "release",
+   "tag": "books-parts",
+   "asset": "b2.zip"
+  }
+ },
+ {
+  "id": "book-121",
+  "name": "موسوعة كتابات الاباء باللغة العربية",
+  "size": 10730184,
+  "sha256": "82364a5b3d3b1afc11aed6be597d6b0c31daf44b7b971229e588e693624d6381",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-02.zip",
+   "inner": "موسوعة كتابات الاباء باللغة العربية.zip"
+  }
+ },
+ {
+  "id": "book-122",
+  "name": "مُحاضرات في النصْرانيّة",
+  "size": 526040,
+  "sha256": "5fda313bb4105bb1e4cc3e4f248504e6e5beed4dc0ad23a2e7673a3fa3e695ea",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "مُحاضرات في النصْرانيّة.zip"
+  }
+ },
+ {
+  "id": "book-123",
+  "name": "نداءٌ إلى الفاتيكان راجعوا أسْفاركم المُقدّسَة",
+  "size": 236906,
+  "sha256": "b96f455dde919efa448c9d34530d9251763886986553b21dd2a9015190cd591b",
+  "src": {
+   "kind": "url",
+   "url": "https://github.com/user-attachments/files/36678477/books-bundle-09.zip",
+   "inner": "نداءٌ إلى الفاتيكان راجعوا أسْفاركم المُقدّسَة.zip"
+  }
+ },
+ {
+  "id": "book-124",
+  "name": "نسف أكاذيب المنصر رشيد",
+  "size": 3648306,
+  "sha256": "1012bcc5333b258cd694f4b96ecbc4e20d9a3bc394f2f60be04d900c5afcbfe8",
+  "src": {
+   "kind": "release",
+   "tag": "books-readable",
+   "asset": "books-bundle-04.zip",
+   "inner": "نسف أكاذيب المنصر رشيد.zip"
+  }
+ }
+]
