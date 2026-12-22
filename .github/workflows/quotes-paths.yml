@@ -1,0 +1,69 @@
+# مسارات الصور داخل كل أرشيف (شجرة المجلدات الفرعية) — ملف واحد للكل.
+name: quotes-paths
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar p7zip-full libarchive-tools >/dev/null
+          curl -sSL -o rar.tgz https://www.rarlab.com/rar/rarlinux-x64-712.tar.gz && tar xzf rar.tgz || true
+
+      - name: Extract and record paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MANIFEST: '[{"id":"q-b61fb2d96f","name":"130 اقتباس منوع","declared":126,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-10.rar","actual":126},{"id":"q-1edbcacc63","name":"اتهامات متبادلة بالتحريف","declared":165,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-01.rar","actual":165},{"id":"q-ee5d89950c","name":"الثالوث-2","declared":282,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-17.rar","actual":270},{"id":"q-024a652d43","name":"إي_بي_ساندوز،_مار_جريت_دافيس،_دراسة_الأناجيل_الإزائية،_دار_رسالتنا","declared":65,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-04.rar","actual":65},{"id":"q-41d84f531e","name":"تحريف_الكنيسة_المصرية_للكتاب_المقدس","declared":31,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-20.rar","actual":31},{"id":"q-7373325e77","name":"ديفيد_أ_ده_سيلفا،_مقدمة_للعهد_الجديد_القرائن_والمنهجيات_وتكوين_الخدمة","declared":46,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-02.rar","actual":46},{"id":"q-48f340d8d9","name":"قوانين الكتاب المقدس","declared":335,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-18.rar","actual":335},{"id":"q-87b412ab62","name":"نصوص محرفة للعهد الجديد","declared":368,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-13.rar","actual":368},{"id":"q-0d1e12c13a","name":"اباء ما قبل وبعد نيقية","declared":423,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-19.rar","actual":423},{"id":"q-3facfa1cdc","name":"أبوكريفا العهد الجديد-2","declared":468,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-15.rar","actual":468},{"id":"q-6511c6ec2e","name":"الأسفار اليونانية","declared":205,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-03.rar","actual":205},{"id":"q-b46de3eeec","name":"قانون المخطوطات","declared":273,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-09.rar","actual":273},{"id":"q-f66355237b","name":"قانون اليهود","declared":215,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-08.rar","actual":215},{"id":"q-7aae70e52d","name":"قوانين العهد الجديد","declared":572,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-16.rar","actual":572},{"id":"q-b190dd61e5","name":"قوانين الكنائس الحالية","declared":224,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-07.rar","actual":224},{"id":"q-07b459434f","name":"ارشادات","declared":184,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-05.rar","actual":184},{"id":"q-6fbd9afc30","name":"انتشار المسيحية بالسيف","declared":73,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-06.rar","actual":73},{"id":"q-2ca6f27816","name":"النصوص_المحرفة_الترجمة_العربية_المشتركة_للعهد_الجديد","declared":98,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-11.rar","actual":98},{"id":"q-3a050f8e78","name":"عبادة الصليب","declared":35,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-21.rar","actual":35},{"id":"q-da3a56cfc4","name":"نبؤات النبي فى كتب ابن القيم","declared":10,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-14.rar","actual":10},{"id":"q-e3f5a50811","name":"ملف_اثبات_الشرك_و_التعدد_في_الثالوث","declared":200,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-12.rar","actual":200}]'
+        run: |
+          mkdir -p work
+          python3 - <<'PY2'
+          import json, os, subprocess, pathlib, shutil
+
+          man = json.loads(os.environ["MANIFEST"])
+          EXT = {".jpg",".jpeg",".png",".webp",".gif",".bmp",".heic"}
+          out = []
+          for m in man:
+              d = pathlib.Path("work") / m["id"]
+              shutil.rmtree(d, ignore_errors=True)
+              d.mkdir(parents=True, exist_ok=True)
+              rar = "work/%s.rar" % m["id"]
+              subprocess.run(["curl","-sSL","-o",rar,m["url"]], check=True)
+              cmds = [
+                  "./rar/unrar x -o+ -y -idq '%s' '%s/' >/dev/null 2>&1" % (rar, d),
+                  "bsdtar -xf '%s' -C '%s' >/dev/null 2>&1" % (rar, d),
+                  "unar -q -f -o '%s' '%s' >/dev/null 2>&1" % (d, rar),
+                  "7z x -y -o'%s' '%s' >/dev/null 2>&1" % (d, rar),
+              ]
+              files = []
+              for c in cmds:
+                  subprocess.run(["bash","-lc",c], check=False)
+                  files = sorted([p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in EXT],
+                                 key=lambda p: p.name)
+                  if len(files) >= 0.95 * max(m.get("actual") or 0, 1):
+                      break
+              rows = []
+              for i, p in enumerate(files, 1):
+                  rel = p.relative_to(d)
+                  rows.append({"i": i, "path": str(rel.parent) if str(rel.parent) != "." else "",
+                               "name": p.stem, "file": p.name})
+              out.append({"id": m["id"], "name": m["name"], "files": rows})
+              print(m["name"], len(rows), flush=True)
+              shutil.rmtree(d, ignore_errors=True)
+              os.remove(rar)
+
+          json.dump({"folders": out}, open("work/paths-manifest.json","w"), ensure_ascii=False, indent=1)
+          subprocess.run(["gh","release","create","quotes-paths","--title","quote image paths",
+                          "--notes","internal folder tree of each quote archive"], check=False)
+          r = subprocess.run(["gh","release","upload","quotes-paths","work/paths-manifest.json","--clobber"],
+                             capture_output=True, text=True)
+          print("upload rc", r.returncode, (r.stderr or "")[:200], flush=True)
+          PY2
