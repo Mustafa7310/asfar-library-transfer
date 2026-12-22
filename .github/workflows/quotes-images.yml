@@ -81,15 +81,37 @@ jobs:
           # اجمع الموجود بالفعل عشان إعادة التشغيل تكمّل من غير ما تعيد الرفع
           have = {}
           counts = {}
-          rl = subprocess.run(["gh","release","list","--limit","50","--json","tagName,assets"],
+          repo = os.environ.get("GH_REPO", "")
+          rl = subprocess.run(["gh","api","repos/%s/releases?per_page=100" % repo, "--paginate"],
                               capture_output=True, text=True)
           try:
-              for r in json.loads(rl.stdout or "[]"):
-                  tag = r.get("tagName","")
+              txt = rl.stdout.strip()
+              rels = []
+              dec = json.JSONDecoder()
+              i = 0
+              while i < len(txt):
+                  while i < len(txt) and txt[i] in " \n\r\t":
+                      i += 1
+                  if i >= len(txt):
+                      break
+                  obj, j = dec.raw_decode(txt, i)
+                  rels.extend(obj if isinstance(obj, list) else [obj])
+                  i = j
+              for r in rels:
+                  tag = r.get("tag_name", "")
                   if not tag.startswith("quotes-v2"):
                       continue
-                  counts[tag] = len(r.get("assets") or [])
-                  for a in (r.get("assets") or []):
+                  rid = r.get("id")
+                  p = subprocess.run(["gh","api","repos/%s/releases/%s/assets?per_page=100" % (repo, rid), "--paginate"],
+                                     capture_output=True, text=True)
+                  try:
+                      assets = json.loads(p.stdout or "[]")
+                      if isinstance(assets, dict):
+                          assets = []
+                  except Exception:
+                      assets = []
+                  counts[tag] = len(assets)
+                  for a in assets:
                       have[a["name"]] = tag
               print("existing assets", len(have), "per tag", counts, flush=True)
           except Exception as e:
