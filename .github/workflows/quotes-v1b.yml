@@ -24,6 +24,17 @@ jobs:
           TAG=quotes-v1b
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "quotes v1b" --notes "صور الـ٢٠ مجلد القديمة، كل صورة أصل مستقل"
           mkdir -p dl ex
+          RID=$(gh api "repos/$GH_REPO/releases/tags/$TAG" -q '.id' 2>/dev/null || true)
+          if [ -n "$RID" ]; then
+            for p in $(seq 1 20); do
+              gh api "repos/$GH_REPO/releases/$RID/assets?per_page=100&page=$p" -q '.[] | "\(.id) \(.name)"' || break
+            done > /tmp/assets.txt
+            while read aid aname; do
+              [ -z "$aid" ] && continue
+              [ "$aname" = "images-manifest-v1b.json" ] && continue
+              echo "$aname" | grep -qE '^q-[0-9a-f]+-[0-9]{4}\.(jpg|jpeg|png)$' || { echo "drop $aname"; gh api -X DELETE "repos/$GH_REPO/releases/assets/$aid" || true; }
+            done < /tmp/assets.txt
+          fi
           python3 - <<'PY2'
           import json, os, subprocess, pathlib
           mp = json.loads(os.environ["MAP"])
@@ -48,8 +59,13 @@ jobs:
                   rel = r.split("/", 1)[1] if (strip and "/" in r) else r
                   asset = fid + "-" + str(i).zfill(4) + p.suffix.lower()
                   rows.append((asset, p, rel))
+              tmp = pathlib.Path("/tmp/up"); tmp.mkdir(exist_ok=True)
               for k in range(0, len(rows), 40):
-                  batch = [str(x[1]) for x in rows[k:k+40]]
+                  batch = []
+                  for asset, src, rel in rows[k:k+40]:
+                      cp = tmp / asset
+                      cp.write_bytes(src.read_bytes())
+                      batch.append(str(cp))
                   subprocess.run(["gh", "release", "upload", TAG] + batch + ["--clobber"], check=False)
               imgs = []
               for i, (asset, p, rel) in enumerate(rows, 1):
