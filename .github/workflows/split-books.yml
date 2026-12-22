@@ -1,0 +1,99 @@
+# يفك كل كتاب من الباكدجات ويتحقق ويرفعه كـasset مستقل على release books-split،
+# وبعدين يطلّع مانيفست فيه سطر لكل كتاب: الاسم العربي + الحجم + اللينك المباشر.
+name: split-books
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_url:
+        description: "لينك مانيفست التقسيم (JSON)"
+        required: true
+        default: "https://raw.githubusercontent.com/Mustafa7310/asfar-library-transfer/main/split-manifest.json"
+      release_tag:
+        description: "وسم الـrelease الناتج"
+        required: true
+        default: "books-split"
+
+permissions:
+  contents: write
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Split, verify, upload
+        env:
+          MANIFEST_URL: ${{ inputs.manifest_url }}
+          TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.parse, urllib.request, zipfile
+
+          repo = os.environ["GH_REPO"]
+          tag = os.environ["TAG"]
+          with urllib.request.urlopen(os.environ["MANIFEST_URL"], timeout=60) as r:
+              items = json.loads(r.read().decode("utf-8"))
+
+          def fetch(url, path):
+              if not os.path.exists(path):
+                  with urllib.request.urlopen(url, timeout=600) as r, open(path, "wb") as f:
+                      while True:
+                          b = r.read(1 << 20)
+                          if not b: break
+                          f.write(b)
+              return path
+
+          def rel(t, a):
+              return "https://github.com/%s/releases/download/%s/%s" % (repo, t, urllib.parse.quote(a))
+
+          os.makedirs("out", exist_ok=True)
+          os.makedirs("src", exist_ok=True)
+          bundles = {}
+          ok, bad = [], []
+          for it in items:
+              src = it["src"]
+              dst = os.path.join("out", it["id"] + ".zip")
+              try:
+                  if src["kind"] == "release" and "inner" not in src:
+                      fetch(rel(src["tag"], src["asset"]), dst)
+                  else:
+                      if src["kind"] == "release":
+                          url = rel(src["tag"], src["asset"])
+                          bpath = os.path.join("src", src["asset"])
+                      else:
+                          url = src["url"]
+                          bpath = os.path.join("src", url.rsplit("/", 1)[-1])
+                      if bpath not in bundles:
+                          fetch(url, bpath)
+                          bundles[bpath] = zipfile.ZipFile(bpath)
+                      open(dst, "wb").write(bundles[bpath].read(src["inner"]))
+                  size = os.path.getsize(dst)
+                  sha = hashlib.sha256(open(dst, "rb").read()).hexdigest()
+                  if size == it["size"] and sha == it["sha256"]:
+                      ok.append(it)
+                      print("OK", it["id"], size, flush=True)
+                  else:
+                      bad.append(it["name"])
+                      print("MISMATCH", it["id"], it["name"], size, flush=True)
+                      os.remove(dst)
+              except Exception as e:
+                  bad.append(it["name"])
+                  print("ERROR", it["id"], it["name"], repr(e)[:120], flush=True)
+          with open("books-links.tsv", "w", encoding="utf-8") as f:
+              f.write("book\tsize_bytes\tsha256\turl\n")
+              for it in ok:
+                  f.write("%s\t%d\t%s\t%s\n" % (it["name"], it["size"], it["sha256"], rel(tag, it["id"] + ".zip")))
+          json.dump({"ok": len(ok), "failed": bad}, open("out/split-results.json", "w"), ensure_ascii=False, indent=1)
+          print("SUMMARY ok=%d failed=%d" % (len(ok), len(bad)))
+          PY
+          gh release create "$TAG" --title "books - one asset per book" --notes "124 book assets" || true
+          shopt -s nullglob
+          files=(out/*.zip)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+          fi
+          gh release upload "$TAG" books-links.tsv out/split-results.json --clobber
