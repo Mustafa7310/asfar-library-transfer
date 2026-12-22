@@ -1,0 +1,95 @@
+# استكمال رفع صور الاقتباسات: آخر 6 فولدرات (16..21) على release واحد quotes-v2-6.
+name: quotes-images2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar p7zip-full libarchive-tools >/dev/null
+          curl -sSL -o rar.tgz https://www.rarlab.com/rar/rarlinux-x64-712.tar.gz && tar xzf rar.tgz || true
+
+      - name: Extract and upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MANIFEST: '[{"id":"q-07b459434f","name":"ارشادات","declared":184,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-05.rar","actual":184},{"id":"q-6fbd9afc30","name":"انتشار المسيحية بالسيف","declared":73,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-06.rar","actual":73},{"id":"q-2ca6f27816","name":"النصوص_المحرفة_الترجمة_العربية_المشتركة_للعهد_الجديد","declared":98,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-11.rar","actual":98},{"id":"q-3a050f8e78","name":"عبادة الصليب","declared":35,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-21.rar","actual":35},{"id":"q-da3a56cfc4","name":"نبؤات النبي فى كتب ابن القيم","declared":10,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-14.rar","actual":10},{"id":"q-e3f5a50811","name":"ملف_اثبات_الشرك_و_التعدد_في_الثالوث","declared":200,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-12.rar","actual":200}]'
+        run: |
+          mkdir -p work
+          python3 - <<'PY2'
+          import json, os, subprocess, pathlib, time
+
+          man = json.loads(os.environ["MANIFEST"])
+          EXT = {".jpg",".jpeg",".png",".webp",".gif",".bmp",".heic"}
+          TAG = "quotes-v2-6"
+
+          made = False
+          for attempt in range(1, 6):
+              r = subprocess.run(["gh","release","create",TAG,"--title","quotes v2 part 6",
+                                  "--notes","last six quote folders"], capture_output=True, text=True)
+              if r.returncode == 0 or "already exists" in (r.stderr or ""):
+                  made = True; break
+              print("create failed", attempt, (r.stderr or "")[:160], flush=True)
+              time.sleep(120)
+          if not made:
+              print("FATAL release create", flush=True); raise SystemExit(1)
+
+          out = []; total = 0
+          for m in man:
+              d = pathlib.Path("work") / m["id"]
+              d.mkdir(parents=True, exist_ok=True)
+              rar = "work/%s.rar" % m["id"]
+              subprocess.run(["curl","-sSL","-o",rar,m["url"]], check=True)
+              cmds = [
+                  "./rar/unrar x -o+ -y -idq '%s' '%s/' >/dev/null 2>&1" % (rar, d),
+                  "bsdtar -xf '%s' -C '%s' >/dev/null 2>&1" % (rar, d),
+                  "unar -q -f -o '%s' '%s' >/dev/null 2>&1" % (d, rar),
+                  "7z x -y -o'%s' '%s' >/dev/null 2>&1" % (d, rar),
+              ]
+              files = []
+              for c in cmds:
+                  subprocess.run(["bash","-lc",c], check=False)
+                  files = sorted([p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in EXT],
+                                 key=lambda p: p.name)
+                  if len(files) >= 0.95 * max(m.get("actual") or 0, 1):
+                      break
+              imgs = []; staged = []
+              for i, p in enumerate(files, 1):
+                  tgt = pathlib.Path("work") / ("%s-%04d%s" % (m["id"], i, p.suffix.lower()))
+                  p.rename(tgt)
+                  staged.append((tgt, p.stem))
+                  if len(staged) >= 20:
+                      r = subprocess.run(["gh","release","upload",TAG] + [str(t) for t,_ in staged] + ["--clobber"],
+                                         capture_output=True, text=True)
+                      if r.returncode != 0:
+                          print("UPLOAD FAIL", (r.stderr or "")[:160], flush=True)
+                          time.sleep(60)
+                          r = subprocess.run(["gh","release","upload",TAG] + [str(t) for t,_ in staged] + ["--clobber"],
+                                             capture_output=True, text=True)
+                      if r.returncode == 0:
+                          for t, stem in staged:
+                              imgs.append({"name": stem, "asset": t.name, "bytes": t.stat().st_size, "tag": TAG})
+                      staged = []
+              if staged:
+                  r = subprocess.run(["gh","release","upload",TAG] + [str(t) for t,_ in staged] + ["--clobber"],
+                                     capture_output=True, text=True)
+                  if r.returncode == 0:
+                      for t, stem in staged:
+                          imgs.append({"name": stem, "asset": t.name, "bytes": t.stat().st_size, "tag": TAG})
+              total += len(imgs)
+              out.append({"id": m["id"], "name": m["name"], "images": imgs})
+              print(m["name"], len(imgs), flush=True)
+
+          json.dump({"folders": out}, open("work/images-manifest-2.json","w"), ensure_ascii=False, indent=1)
+          subprocess.run(["gh","release","upload",TAG,"work/images-manifest-2.json","--clobber"], check=False)
+          print("TOTAL", total, flush=True)
+          PY2
