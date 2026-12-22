@@ -1,0 +1,64 @@
+# quotes-v1b: يعيد بناء صور الـ٢٠ مجلد القديمة اللي كانت بتشاور على نفس الـid.
+# بينزّل الـzips الأصلية من release quotes2-large-files، بيفكّها، بيرفع كل صورة
+# كأصل مستقل على release quotes-v1b، وبيطلع images-manifest-v1b.json (name + path + bytes).
+name: quotes-v1b
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Extract and upload v1b images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MAP: '[{"id": "q-7abc80a8f4", "zip": "q2-01.zip"}, {"id": "q-26dba592d4", "zip": "q2-02.zip"}, {"id": "q-d610b8293a", "zip": "q2-03.zip"}, {"id": "q-d4e07d3bac", "zip": "q2-04.zip"}, {"id": "q-eabba3921e", "zip": "q2-05.zip"}, {"id": "q-b4aa57d76d", "zip": "q2-06.zip"}, {"id": "q-d3d0056f7e", "zip": "q2-07.zip"}, {"id": "q-ada386939f", "zip": "q2-08.zip"}, {"id": "q-b92c10b839", "zip": "q2-09.zip"}, {"id": "q-d32ea2a225", "zip": "q2-10.zip"}, {"id": "q-a68d47ee74", "zip": "q2-12.zip"}, {"id": "q-3cc97eb7be", "zip": "q2-13.zip"}, {"id": "q-abe40d5a83", "zip": "q2-14.zip"}, {"id": "q-e88bda357d", "zip": "q2-19.zip"}, {"id": "q-dc37ec9d50", "zip": "q2-22.zip"}, {"id": "q-87276f5687", "zip": "q2-23.zip"}, {"id": "q-ea840ad5c7", "zip": "q2-25.zip"}, {"id": "q-85d4871042", "zip": "q2-38.zip"}, {"id": "q-01d5f698a3", "zip": "q2-42.zip"}, {"id": "q-20064a1b74", "zip": "q2-53.zip"}]'
+        run: |
+          set -e
+          TAG=quotes-v1b
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "quotes v1b" --notes "صور الـ٢٠ مجلد القديمة، كل صورة أصل مستقل"
+          mkdir -p dl ex
+          python3 - <<'PY2'
+          import json, os, subprocess, pathlib
+          mp = json.loads(os.environ["MAP"])
+          TAG = "quotes-v1b"
+          BASE = "https://github.com/" + os.environ["GH_REPO"] + "/releases/download/quotes2-large-files/"
+          out = {"folders": []}
+          for item in mp:
+              fid, z = item["id"], item["zip"]
+              zp = pathlib.Path("dl") / z
+              if not zp.exists():
+                  subprocess.run(["curl", "-sSL", "-o", str(zp), BASE + z], check=True)
+              dest = pathlib.Path("ex") / fid
+              dest.mkdir(parents=True, exist_ok=True)
+              subprocess.run(["unzip", "-q", "-o", str(zp), "-d", str(dest)], check=True)
+              files = [p for p in dest.rglob("*") if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png")]
+              files.sort(key=lambda p: p.relative_to(dest).as_posix())
+              rels = [p.relative_to(dest).as_posix() for p in files]
+              tops = set(r.split("/")[0] for r in rels)
+              strip = len(tops) == 1
+              rows = []
+              for i, (p, r) in enumerate(zip(files, rels), 1):
+                  rel = r.split("/", 1)[1] if (strip and "/" in r) else r
+                  asset = fid + "-" + str(i).zfill(4) + p.suffix.lower()
+                  rows.append((asset, p, rel))
+              for k in range(0, len(rows), 40):
+                  batch = [str(x[1]) for x in rows[k:k+40]]
+                  subprocess.run(["gh", "release", "upload", TAG] + batch + ["--clobber"], check=False)
+              imgs = []
+              for i, (asset, p, rel) in enumerate(rows, 1):
+                  d = str(pathlib.Path(rel).parent)
+                  imgs.append({"i": i, "asset": asset, "bytes": p.stat().st_size,
+                               "name": pathlib.Path(rel).stem, "path": ("" if d == "." else d)})
+              out["folders"].append({"id": fid, "zip": z, "images": imgs})
+              print(fid, z, "images", len(imgs), flush=True)
+          json.dump(out, open("images-manifest-v1b.json", "w"), ensure_ascii=False, indent=1)
+          print("total", sum(len(f["images"]) for f in out["folders"]), flush=True)
+          subprocess.run(["gh", "release", "upload", TAG, "images-manifest-v1b.json", "--clobber"], check=False)
+          PY2
