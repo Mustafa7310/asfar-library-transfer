@@ -1,17 +1,9 @@
-# اقتباساتي: فك الـ21 rar من release telegram-large-files ورفع صورهم على release quotes-v2.
+# اقتباساتي: فك الـ21 rar ورفع صورهم على releases باسم quotes-v2-1..N
+# GitHub: 1000 أصل كحد أقصى لكل release، فبنفتح release جديد كل 900 صورة.
 name: quotes-images
 
 on:
   workflow_dispatch:
-    inputs:
-      part:
-        description: "part number"
-        required: true
-        default: "1"
-      parts:
-        description: "number of parts"
-        required: true
-        default: "3"
 
 permissions:
   contents: write
@@ -25,55 +17,73 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq unar p7zip-full >/dev/null
-          which unar || true
+          which unar 7z || true
 
       - name: Extract and upload images
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          MANIFEST: '[{"id":"q-b61fb2d96f","name":"130 اقتباس منوع","declared":126,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-10.rar"},{"id":"q-1edbcacc63","name":"اتهامات متبادلة بالتحريف","declared":165,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-01.rar"},{"id":"q-ee5d89950c","name":"الثالوث-2","declared":282,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-17.rar"},{"id":"q-024a652d43","name":"إي_بي_ساندوز،_مار_جريت_دافيس،_دراسة_الأناجيل_الإزائية،_دار_رسالتنا","declared":65,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-04.rar"},{"id":"q-41d84f531e","name":"تحريف_الكنيسة_المصرية_للكتاب_المقدس","declared":31,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-20.rar"},{"id":"q-7373325e77","name":"ديفيد_أ_ده_سيلفا،_مقدمة_للعهد_الجديد_القرائن_والمنهجيات_وتكوين_الخدمة","declared":46,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-02.rar"},{"id":"q-48f340d8d9","name":"قوانين الكتاب المقدس","declared":335,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-18.rar"},{"id":"q-87b412ab62","name":"نصوص محرفة للعهد الجديد","declared":368,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-13.rar"},{"id":"q-0d1e12c13a","name":"اباء ما قبل وبعد نيقية","declared":423,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-19.rar"},{"id":"q-3facfa1cdc","name":"أبوكريفا العهد الجديد-2","declared":468,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-15.rar"},{"id":"q-6511c6ec2e","name":"الأسفار اليونانية","declared":205,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-03.rar"},{"id":"q-b46de3eeec","name":"قانون المخطوطات","declared":273,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-09.rar"},{"id":"q-f66355237b","name":"قانون اليهود","declared":215,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-08.rar"},{"id":"q-7aae70e52d","name":"قوانين العهد الجديد","declared":572,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-16.rar"},{"id":"q-b190dd61e5","name":"قوانين الكنائس الحالية","declared":224,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-07.rar"},{"id":"q-07b459434f","name":"ارشادات","declared":184,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-05.rar"},{"id":"q-6fbd9afc30","name":"انتشار المسيحية بالسيف","declared":73,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-06.rar"},{"id":"q-2ca6f27816","name":"النصوص_المحرفة_الترجمة_العربية_المشتركة_للعهد_الجديد","declared":98,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-11.rar"},{"id":"q-3a050f8e78","name":"عبادة الصليب","declared":35,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-21.rar"},{"id":"q-da3a56cfc4","name":"نبؤات النبي فى كتب ابن القيم","declared":10,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-14.rar"},{"id":"q-e3f5a50811","name":"ملف_اثبات_الشرك_و_التعدد_في_الثالوث","declared":200,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-12.rar"}]'
-          PART: ${{ inputs.part }}
-          PARTS: ${{ inputs.parts }}
+          MANIFEST: '[{"id":"q-b61fb2d96f","name":"130 اقتباس منوع","declared":126,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-10.rar","actual":126},{"id":"q-1edbcacc63","name":"اتهامات متبادلة بالتحريف","declared":165,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-01.rar","actual":165},{"id":"q-ee5d89950c","name":"الثالوث-2","declared":282,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-17.rar","actual":270},{"id":"q-024a652d43","name":"إي_بي_ساندوز،_مار_جريت_دافيس،_دراسة_الأناجيل_الإزائية،_دار_رسالتنا","declared":65,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-04.rar","actual":65},{"id":"q-41d84f531e","name":"تحريف_الكنيسة_المصرية_للكتاب_المقدس","declared":31,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-20.rar","actual":31},{"id":"q-7373325e77","name":"ديفيد_أ_ده_سيلفا،_مقدمة_للعهد_الجديد_القرائن_والمنهجيات_وتكوين_الخدمة","declared":46,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-02.rar","actual":46},{"id":"q-48f340d8d9","name":"قوانين الكتاب المقدس","declared":335,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-18.rar","actual":335},{"id":"q-87b412ab62","name":"نصوص محرفة للعهد الجديد","declared":368,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-13.rar","actual":368},{"id":"q-0d1e12c13a","name":"اباء ما قبل وبعد نيقية","declared":423,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-19.rar","actual":423},{"id":"q-3facfa1cdc","name":"أبوكريفا العهد الجديد-2","declared":468,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-15.rar","actual":468},{"id":"q-6511c6ec2e","name":"الأسفار اليونانية","declared":205,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-03.rar","actual":205},{"id":"q-b46de3eeec","name":"قانون المخطوطات","declared":273,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-09.rar","actual":273},{"id":"q-f66355237b","name":"قانون اليهود","declared":215,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-08.rar","actual":215},{"id":"q-7aae70e52d","name":"قوانين العهد الجديد","declared":572,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-16.rar","actual":572},{"id":"q-b190dd61e5","name":"قوانين الكنائس الحالية","declared":224,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-07.rar","actual":224},{"id":"q-07b459434f","name":"ارشادات","declared":184,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-05.rar","actual":184},{"id":"q-6fbd9afc30","name":"انتشار المسيحية بالسيف","declared":73,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-06.rar","actual":73},{"id":"q-2ca6f27816","name":"النصوص_المحرفة_الترجمة_العربية_المشتركة_للعهد_الجديد","declared":98,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-11.rar","actual":98},{"id":"q-3a050f8e78","name":"عبادة الصليب","declared":35,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-21.rar","actual":35},{"id":"q-da3a56cfc4","name":"نبؤات النبي فى كتب ابن القيم","declared":10,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-14.rar","actual":10},{"id":"q-e3f5a50811","name":"ملف_اثبات_الشرك_و_التعدد_في_الثالوث","declared":200,"url":"https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-12.rar","actual":200}]'
         run: |
           mkdir -p work
           python3 - <<'PY2'
           import json, os, subprocess, pathlib
 
           man = json.loads(os.environ["MANIFEST"])
-          part = int(os.environ["PART"]); parts = int(os.environ["PARTS"])
-          mine = [m for i, m in enumerate(man) if i % parts == part - 1]
-          print("part %d/%d folders %d" % (part, parts, len(mine)), flush=True)
-
-          subprocess.run(["gh","release","create","quotes-v2","--title","quotes v2",
-                          "--notes","quote images for the remaining 21 folders"], check=False)
-
           EXT = {".jpg",".jpeg",".png",".webp",".gif",".bmp",".heic"}
+          LIMIT = 900
+          state = {"tag": None, "count": 0, "n": 0, "last": None}
+
+          def new_release():
+              state["n"] += 1
+              state["tag"] = "quotes-v2-%d" % state["n"]
+              state["count"] = 0
+              subprocess.run(["gh","release","create",state["tag"],
+                              "--title","quotes v2 part %d" % state["n"],
+                              "--notes","quote images for asfar"], check=False)
+              print("release", state["tag"], flush=True)
+
+          def flush(staged, imgs):
+              if state["tag"] is None or state["count"] + len(staged) > LIMIT:
+                  new_release()
+              r = subprocess.run(["gh","release","upload",state["tag"]] + [str(t) for t,_ in staged] + ["--clobber"],
+                                 capture_output=True, text=True)
+              if r.returncode != 0:
+                  print("UPLOAD FAIL", len(staged), (r.stderr or "")[:200], flush=True)
+                  for t,_ in staged:
+                      t.unlink(missing_ok=True)
+                  return
+              state["count"] += len(staged)
+              for t, stem in staged:
+                  imgs.append({"name": stem, "asset": t.name, "bytes": t.stat().st_size, "tag": state["tag"]})
+
           out = []
           total = 0
-          for m in mine:
+          for m in man:
               d = pathlib.Path("work") / m["id"]
               d.mkdir(parents=True, exist_ok=True)
               rar = "work/%s.rar" % m["id"]
               subprocess.run(["curl","-sSL","-o",rar,m["url"]], check=True)
               subprocess.run(["bash","-lc","unar -q -f -o '%s' '%s' >/dev/null 2>&1 || 7z x -y -o'%s' '%s' >/dev/null"
                               % (d, rar, d, rar)], check=False)
-              files = [p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in EXT]
-              files.sort(key=lambda p: p.name)
-              staged = []
+              files = sorted([p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in EXT],
+                             key=lambda p: p.name)
               imgs = []
+              staged = []
               for i, p in enumerate(files, 1):
                   tgt = pathlib.Path("work") / ("%s-%04d%s" % (m["id"], i, p.suffix.lower()))
                   p.rename(tgt)
-                  staged.append(str(tgt))
-                  imgs.append({"name": p.stem, "asset": tgt.name, "bytes": tgt.stat().st_size})
-              for j in range(0, len(staged), 40):
-                  subprocess.run(["gh","release","upload","quotes-v2"] + staged[j:j+40] + ["--clobber"], check=False)
+                  staged.append((tgt, p.stem))
+                  if len(staged) >= 20:
+                      flush(staged, imgs)
+                      staged = []
+              if staged:
+                  flush(staged, imgs)
               total += len(imgs)
               out.append({"id": m["id"], "name": m["name"], "images": imgs})
-              print(m["name"], len(imgs), "images", flush=True)
+              print(m["name"], len(imgs), "images ->", state["tag"], flush=True)
 
-          json.dump({"folders": out}, open("work/manifest-part%s.json" % part, "w"),
-                    ensure_ascii=False, indent=1)
-          print("TOTAL images", total, flush=True)
+          json.dump({"folders": out}, open("work/images-manifest.json","w"), ensure_ascii=False, indent=1)
+          print("TOTAL uploaded", total, flush=True)
           PY2
-          gh release upload quotes-v2 work/manifest-part$PART.json --clobber || true
+          gh release upload quotes-v2-1 work/images-manifest.json --clobber || true
