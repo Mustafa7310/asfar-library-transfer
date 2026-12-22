@@ -1,0 +1,58 @@
+# رفع الـ46 صورة للفولدر المسطّح q-7373325e77: فك الـrar من داخل الـrunner
+# بالبث (7z -so) عشان نتجنب مشكلة أسماء الملفات العربية الطويلة، وبعدين رفعهم أصول.
+name: q7-upload
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Extract from rar and upload 46 images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NAMES: '["صـ 115","صـ 171","صـ 203","صـ 204","صـ 205","صـ 209","صـ 224","صـ 229","صـ 237","صـ 238","صـ 239","صـ 240","صـ 241","صـ 242","صـ 263","صـ 264","صـ 304","صـ 305","صـ 306","صـ 327","صـ 339","صـ 340","صـ 341","صـ 37","صـ 38","صـ 397","صـ 40","صـ 4011","صـ 403","صـ 408","صـ 409","صـ 41","صـ 413","صـ 415","صـ 417","صـ 42","صـ 433","صـ 506","صـ 537","صـ 588","صـ 60","صـ 61","صـ 625","صـ 67","صـ216","صـ260"]'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq p7zip-full
+          curl -sSL -o f.rar "https://github.com/Mustafa7310/asfar-library-transfer/releases/download/telegram-large-files/file-02.rar"
+          ls -l f.rar
+          mkdir -p out
+          python3 - <<'PY2'
+          import json, os, subprocess, pathlib
+          names = json.loads(os.environ["NAMES"])
+          TAG = "quotes-v2-7"
+          listing = subprocess.run(["7z","l","-slt","f.rar"], capture_output=True, text=True).stdout
+          members = [l.split(" = ",1)[1] for l in listing.splitlines() if l.startswith("Path = ")]
+          print("members", len(members), flush=True)
+          def stem(m):
+              b = m.replace("\\","/").split("/")[-1]
+              return b.rsplit(".",1)[0] if "." in b else b
+          by_stem = {}
+          for m in members:
+              by_stem.setdefault(stem(m), m)
+          imgs = []
+          for idx, nm in enumerate(names, 1):
+              m = by_stem.get(nm)
+              if not m:
+                  print("MISSING", nm, flush=True); continue
+              r = subprocess.run(["7z","x","-so","f.rar",m], capture_output=True)
+              if r.returncode != 0 or len(r.stdout) < 1000:
+                  print("EXTRACTFAIL", nm, r.returncode, len(r.stdout), (r.stderr or b"")[:120], flush=True); continue
+              asset = "q-7373325e77-%04d.jpg" % idx
+              p = pathlib.Path("out")/asset
+              p.write_bytes(r.stdout)
+              up = subprocess.run(["gh","release","upload",TAG,str(p),"--clobber"], capture_output=True, text=True)
+              if up.returncode != 0:
+                  print("UPLOADFAIL", asset, (up.stderr or "")[:120], flush=True); continue
+              imgs.append({"i": idx, "name": nm, "asset": asset, "bytes": p.stat().st_size, "tag": TAG})
+          json.dump({"folders":[{"id":"q-7373325e77","images":imgs}]}, open("images-manifest-2.json","w"), ensure_ascii=False, indent=1)
+          print("uploaded", len(imgs), flush=True)
+          subprocess.run(["gh","release","upload",TAG,"images-manifest-2.json","--clobber"], check=False)
+          PY2
