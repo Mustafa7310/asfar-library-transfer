@@ -52,8 +52,19 @@ jobs:
           if limit: eps = eps[:limit]
           print("epub to process", len(eps), flush=True)
 
-          subprocess.run(["gh","release","create","covers-epub","--title","covers epub",
-                          "--notes","first page of each EPUB, rendered"], check=False)
+          import time
+          made = False
+          for attempt in range(1, 6):
+              r = subprocess.run(["gh","release","create","covers-epub","--title","covers epub",
+                                  "--notes","first page of each EPUB, rendered"],
+                                 capture_output=True, text=True)
+              if r.returncode == 0 or "already exists" in (r.stderr or ""):
+                  made = True; break
+              print("release create failed (%d):" % attempt, (r.stderr or "")[:200], flush=True)
+              time.sleep(90)
+          if not made:
+              print("FATAL: covers-epub release could not be created", flush=True)
+              raise SystemExit(1)
 
           def first_doc(epub_path, dest):
               with zipfile.ZipFile(epub_path) as z:
