@@ -1,4 +1,4 @@
-# تنظيف: مسح ملفات الـworkflows الانتقالية من الفرع (contents API) — بيسيب epub-covers.
+# تنظيف: مسح ملفات الـworkflows الانتقالية (contents API، payload JSON) — بيسيب epub-covers.
 name: cleanup
 
 on:
@@ -16,17 +16,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh api "repos/$GH_REPO/contents/.github/workflows" --paginate -q '.[] | "\(.name) \(.sha)"' > /tmp/files.txt
+          gh api "repos/$GH_REPO/contents/.github/workflows" -q '.[] | "\(.name) \(.sha)"' > /tmp/files.txt
           cat /tmp/files.txt
           while read name sha; do
             case "$name" in
               epub-covers.yml|cleanup.yml) echo "KEEP $name"; continue;;
             esac
-            if gh api -X DELETE "repos/$GH_REPO/contents/.github/workflows/$name" -f message="cleanup: remove temp workflow $name" -f sha="$sha" ; then
-              echo "DELETED $name"
-            else
-              echo "FAILED $name"
-            fi
+            body=$(printf '{"message":"cleanup: remove temp workflow %s","sha":"%s"}' "$name" "$sha")
+            echo "$body" | gh api --method DELETE "repos/$GH_REPO/contents/.github/workflows/$name" --input - > /tmp/out.json 2>/tmp/err.txt && echo "DELETED $name" || { echo "FAILED $name"; head -c 200 /tmp/err.txt; echo; }
           done < /tmp/files.txt
-          echo "--- remaining workflow files ---"
-          gh api "repos/$GH_REPO/contents/.github/workflows" --paginate -q '.[].name'
+          echo "--- remaining ---"
+          gh api "repos/$GH_REPO/contents/.github/workflows" -q '.[].name'
