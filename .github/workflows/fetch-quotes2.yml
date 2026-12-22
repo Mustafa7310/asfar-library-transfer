@@ -1,0 +1,72 @@
+# اقتباساتي: إعادة رفع الـ55 فولدر بعد ما لينكات muse القديمة بقت 404.
+# تشغيل يدوي فقط. بينزّل الـ55 zip من muse (لينكات عامة)، بيتحقق من الحجم،
+# وبيرفعهم على release باسم q2-01.zip .. q2-55.zip مع ملف خريطة الأسماء.
+name: fetch-quotes2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Download from muse, verify, map names
+        env:
+          MANIFEST: |-
+            [{"idx":1,"name":"قانون العهد القديم","images":130,"size":19340194,"url":"https://muse.ai/files/1515369078317560/1217172367307124/d3vqql9hiha9rtrorj796u2p/__________________.zip"},{"idx":2,"name":"اسفار موسي","images":126,"size":17930452,"url":"https://muse.ai/files/1515369078317560/1714338676797965/8uvi8ffs9mzfroiqaw0jd6pc/__________.zip"},{"idx":3,"name":"أبوكريفا العهد الجديد","images":124,"size":17686866,"url":"https://muse.ai/files/1515369078317560/1169847055655611/whfabonu3uyirf8t3efar0hu/_____________________.zip"},{"idx":4,"name":"التكفير فى المسيحية","images":122,"size":17267349,"url":"https://muse.ai/files/1515369078317560/2133245180728576/pz4isi38fligu69bpi9gk1fy/___________________.zip"},{"idx":5,"name":"قانون المجامع","images":105,"size":16191874,"url":"https://muse.ai/files/1515369078317560/1717919960064913/jtpkmvgwr12nfzanj2ik9s3q/_____________.zip"},{"idx":6,"name":"أبوكريفا العهد القديم","images":101,"size":14339785,"url":"https://muse.ai/files/1515369078317560/2712176499224960/g12b7hvvt6gqf3kr8qz1x27f/_____________________.zip"},{"idx":7,"name":"الثالوث","images":85,"size":11566276,"url":"https://muse.ai/files/1515369078317560/2087807865265245/nzkvundfofnjdlv1yn860oyi/_______.zip"},{"idx":8,"name":"اقتباسات حول وحى الكتاب المقدس","images":82,"size":19255952,"url":"https://muse.ai/files/1515369078317560/1242089274810905/sxwjstc6c5582hfd1qk8tvnt/______________________________.zip"},{"idx":9,"name":"اعتراف بالتحريف","images":75,"size":11879476,"url":"https://muse.ai/files/1515369078317560/1212450628397605/j3rls6fg8ge3nr1ns3su8bnr/_______________.zip"},{"idx":10,"name":"اشكالات عقلية","images":69,"size":9058085,"url":"https://muse.ai/files/1515369078317560/1722393596265994/uf3sztah1gszsnjee8mwfdbi/_____________.zip"},{"idx":11,"name":"في رجوع اليهود","images":69,"size":11008630,"url":"https://muse.ai/files/1515369078317560/1711391317442572/x69tk911k24pfclxvb07bvk4/______________.zip"},{"idx":12,"name":"المسيح التاريخي","images":67,"size":9234206,"url":"https://muse.ai/files/1515369078317560/1475907808083276/iwrtkaimqvcswabqh8x0f7qu/_______________.zip"},{"idx":13,"name":"مجهولية كاتب سفر يشوغ","images":56,"size":8188078,"url":"https://muse.ai/files/1515369078317560/1725717542611764/nqhui28jef3oapqmtww8a35c/_____________________.zip"},{"idx":14,"name":"قوانين الكنائس المبكرة","images":54,"size":7834708,"url":"https://muse.ai/files/1515369078317560/1197096782877515/blzp2e0bsr9k8ihbhe5rcm2t/______________________.zip"},{"idx":15,"name":"هل_اتفق_المسيحيون_والآباء_الأوائل_على_كتابٍ_مقدس_واحد","images":47,"size":10109686,"url":"https://muse.ai/files/1515369078317560/1327730076209519/imk3dhyefb2zr60bsa6mxzzt/_____________________________________________________.zip"},{"idx":16,"name":"جريج_دي_أليرت،_رؤية_علوية_للأسفار_المقدسة_سلطة_النص_الكتابي_وتكوين","images":40,"size":24737868,"url":"https://muse.ai/files/1515369078317560/2127501084606634/o9cokkckrvmme4melrjep3ud/__________________________________________________________________.zip"},{"idx":17,"name":"من هو منشئ المسيحية","images":39,"size":7882026,"url":"https://muse.ai/files/1515369078317560/1915901639826457/4mvt9d8qnrrg3faybv414arr/___________________.zip"},{"idx":18,"name":"نشيد الأنشاد","images":37,"size":3256923,"url":"https://muse.ai/files/1515369078317560/2313081922598325/a0jqfvyfrv4q295p3h9pin6x/____________.zip"},{"idx":19,"name":"قوانين زعماء الإصلاح","images":36,"size":4696901,"url":"https://muse.ai/files/1515369078317560/1941559720537107/2sysjs3fk73u8w8mzoaki4dc/____________________.zip"},{"idx":20,"name":"اين هو إنجيل المسيح","images":31,"size":3323416,"url":"https://muse.ai/files/1515369078317560/4681558352125151/wk23mx9wgi3vr05bj4nswn61/___________________.zip"},{"idx":21,"name":"من الذى جعله مقدس","images":30,"size":7645920,"url":"https://muse.ai/files/1515369078317560/1686154133240136/jok6eue6pu74g6hjacuxehpa/_________________.zip"},{"idx":22,"name":"تاريخ بن محبوب","images":30,"size":3973979,"url":"https://muse.ai/files/1515369078317560/1534379391869785/zzjofqanoq311zlg8fffx962/______________.zip"},{"idx":23,"name":"أسماء الكتبة اضيفت لاحقاً","images":30,"size":5293972,"url":"https://muse.ai/files/1515369078317560/2319539435262594/y5oxc2wttmtldg2puxp71fe6/_________________________.zip"},{"idx":24,"name":"روايات_الآلام_والقيامة_بحسب_الإنجيليين_الأربعة_ـ_الأب_بيير_بنوا","images":29,"size":16026659,"url":"https://muse.ai/files/1515369078317560/1698933371690944/nrlvejklrzrdpanv83hvowcl/_______________________________________________________________.zip"},{"idx":25,"name":"النساخ","images":28,"size":5015919,"url":"https://muse.ai/files/1515369078317560/2023377951953938/hvohoq3iz2s1g8xgezfmd7cv/______.zip"},{"idx":26,"name":"نسب يسوع","images":27,"size":6229436,"url":"https://muse.ai/files/1515369078317560/2154889039248033/aas0pi1khm56rj8iduep53cd/________.zip"},{"idx":27,"name":"عبادة مريم في المسيحية","images":27,"size":8877855,"url":"https://muse.ai/files/1515369078317560/1062384713576592/7krchq7a5gcbjlt80pqjrd13/______________________.zip"},{"idx":28,"name":"إعداد_غير_موجودة_في_الكتاب_المقدس","images":27,"size":2639066,"url":"https://muse.ai/files/1515369078317560/1102784036112916/1bojd9jy0bs0g0ty65x33uvz/_________________________________.zip"},{"idx":29,"name":"كيف انتشرت المسيحية بمصر","images":26,"size":9724264,"url":"https://muse.ai/files/1515369078317560/1178062628345179/w9ya4n67404etp0im8mqckf9/________________________.zip"},{"idx":30,"name":"التحريف","images":26,"size":3213223,"url":"https://muse.ai/files/1515369078317560/1182288154697269/nwpjw67iv85wg29mla9c9pab/_______.zip"},{"idx":31,"name":"هل قال المسيح انا الله","images":25,"size":4659574,"url":"https://muse.ai/files/1515369078317560/1949096623116924/yttmcqyhipglycfrxxlnnzfp/______________________.zip"},{"idx":32,"name":"شهادة_بعض_المستشرقين_على_حفظ_القرآن_من_التحريف","images":24,"size":9888819,"url":"https://muse.ai/files/1515369078317560/1805751530503586/zpu65gizcsnsnla7tt7kjpz2/______________________________________________.zip"},{"idx":33,"name":"الكتاب_المقدس_بين_ضياع_الأصول_وتحريف_النُسخ","images":22,"size":3849527,"url":"https://muse.ai/files/1515369078317560/1130042953343725/brf8uqwyl9bc6epawd49nv8w/___________________________________________.zip"},{"idx":34,"name":"لا ثقة فى التقليد الكنسي","images":21,"size":2404682,"url":"https://muse.ai/files/1515369078317560/1168312565941050/suw9ai92bnrj0hiokqbxi6ez/________________________.zip"},{"idx":35,"name":"الكتاب المقدس وحقائق العلم","images":18,"size":4086408,"url":"https://muse.ai/files/1515369078317560/1892051871797193/n513d7wo3pdepxup7lu9trov/__________________________.zip"},{"idx":36,"name":"الشبيه","images":17,"size":3621634,"url":"https://muse.ai/files/1515369078317560/1184889503951940/hsgycco8o00mewc9wjvpzmyz/______.zip"},{"idx":37,"name":"الإباحية فى النصرانية","images":17,"size":1771449,"url":"https://muse.ai/files/1515369078317560/1812520036515581/wf2iciiz1jlrs1s6c7qlwkqr/_____________________.zip"},{"idx":38,"name":"العبادة لله الاب","images":16,"size":3441358,"url":"https://muse.ai/files/1515369078317560/1559308749358153/aqyxrn0xere37b0ktp060st1/________________.zip"},{"idx":39,"name":"حذف اسم المسيح","images":15,"size":2510402,"url":"https://muse.ai/files/1515369078317560/1745609380252624/8kjkkonztz3iun8vpbby56rn/______________.zip"},{"idx":40,"name":"قوانين هيبوليتس القبطية","images":14,"size":403631,"url":"https://muse.ai/files/1515369078317560/1736267828097296/dhvj6qi48c51e4ktf0oegnp9/_______________________.zip"},{"idx":41,"name":"تناقضات","images":14,"size":2456764,"url":"https://muse.ai/files/1515369078317560/2692885274477551/6asb7068lrz13sfshra85mdg/_______.zip"},{"idx":42,"name":"عدد الاختلافات","images":13,"size":2889659,"url":"https://muse.ai/files/1515369078317560/1171260521986825/827jgdlu60yj30lm41gjkqzz/______________.zip"},{"idx":43,"name":"فلسفية","images":12,"size":2377222,"url":"https://muse.ai/files/1515369078317560/1501017705544790/kkawy1q2dt68iel26pqvodyg/______.zip"},{"idx":44,"name":"مقدمات_في_الكتاب_المقدس_بولس_الفغالي","images":10,"size":202849,"url":"https://muse.ai/files/1515369078317560/1740326350990233/bplgangzjfj5p9t6f6vhfn1h/____________________________________.zip"},{"idx":45,"name":"هكذا يتحدثون عن الله","images":9,"size":883607,"url":"https://muse.ai/files/1515369078317560/1896044401402199/g37xcnkszr8ncv7ssuqk6z00/____________________.zip"},{"idx":46,"name":"اللاهوت_المسيحي_والإنسان_المعاصر_الجزء_الأول","images":9,"size":1274834,"url":"https://muse.ai/files/1515369078317560/1132937139704662/mjank7xjpvtg5dsczrf348se/____________________________________________.zip"},{"idx":47,"name":"القوانين_الرسولية_لــ_تعريب_جورج_نصور","images":9,"size":307289,"url":"https://muse.ai/files/1515369078317560/2065258477499414/o5gfdcj1v0939vq4nxyzdn0k/_____________________________________.zip"},{"idx":48,"name":"الأساطير فى الكتاب المقدس","images":9,"size":1358084,"url":"https://muse.ai/files/1515369078317560/2145765340145387/w2haauzmjcjfep14pq5ai95t/_________________________.zip"},{"idx":49,"name":"الأفخاريستا","images":8,"size":933746,"url":"https://muse.ai/files/1515369078317560/2566008780552205/29jlm584bg8k496sv7i2pvny/___________.zip"},{"idx":50,"name":"المدخل إلي تفسير العهد الجديد","images":7,"size":190560,"url":"https://muse.ai/files/1515369078317560/1154126510719972/h9agq1ylvpica9bzf6st9lzz/_____________________________.zip"},{"idx":51,"name":"البروتستانتية إيمان بلا عمل","images":7,"size":3847715,"url":"https://muse.ai/files/1515369078317560/1673142817883923/9hdvms1x4oihzxs4r7p4krzm/___________________________.zip"},{"idx":52,"name":"نبوءة كاذبة","images":6,"size":1832844,"url":"https://muse.ai/files/1515369078317560/1049883478161758/hy1e6sbftex7wscikz3g1ham/___________.zip"},{"idx":53,"name":"قانون الجماعات","images":6,"size":852402,"url":"https://muse.ai/files/1515369078317560/2775286802903244/pxo8z5c9fc6tywvrdi7jyw2g/______________.zip"},{"idx":54,"name":"صور_اقتباسات_عن_إباحية_سفر_حزقيال","images":6,"size":2545745,"url":"https://muse.ai/files/1515369078317560/30056929290559830/hmf9mor0rpynwvc93aazx1vw/_________________________________.zip"},{"idx":55,"name":"أسفار مالهاش صاحب","images":15,"size":1580674,"url":"https://muse.ai/files/1515369078317560/1766619361499521/e8mmpnhnu998pydkn8zblliu/_________________.zip"}]
+        run: |
+          mkdir -p downloads
+          python3 - <<'PY2'
+          import hashlib, json, os, urllib.request
+
+          manifest = json.loads(os.environ["MANIFEST"])
+          rows, failures = [], []
+          for it in manifest:
+              asset = "q2-%02d.zip" % it["idx"]
+              dest = os.path.join("downloads", asset)
+              try:
+                  req = urllib.request.Request(it["url"], headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      data = r.read()
+                  open(dest, "wb").write(data)
+                  if len(data) != it["size"]:
+                      raise RuntimeError("size %d != %d" % (len(data), it["size"]))
+                  print(it["idx"], it["name"], len(data), "OK", flush=True)
+                  rows.append("%s\t%d\t%s\t%d\t%s" % (
+                      it["name"], it["images"], asset, len(data),
+                      hashlib.sha256(data).hexdigest()))
+              except Exception as e:
+                  print(it["idx"], it["name"], "FAILED", e, flush=True)
+                  if os.path.exists(dest):
+                      os.remove(dest)
+                  failures.append({"idx": it["idx"], "name": it["name"], "error": str(e)[:300]})
+          open("downloads/quotes2-links.tsv", "w", encoding="utf-8").write(
+              "name\timages\tasset\tsize_bytes\tsha256\n" + "\n".join(rows) + "\n")
+          json.dump({"ok": len(rows), "failed": failures},
+                    open("downloads/results.json", "w"), ensure_ascii=False, indent=1)
+          print("SUMMARY ok=%d failed=%d" % (len(rows), len(failures)), flush=True)
+          PY2
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la downloads | head
+          gh release create quotes2-large-files --title "quotes 2" --notes "re-upload of 55 quote folders" || true
+          shopt -s nullglob
+          files=(downloads/*)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload quotes2-large-files "${files[@]}" --clobber
+          else
+            echo "nothing to upload"
+          fi
+
+      - name: Show summary
+        if: always()
+        run: |
+          cat downloads/results.json || true
