@@ -1,6 +1,7 @@
 # quotes-v1b: يعيد بناء صور الـ٢٠ مجلد القديمة اللي كانت بتشاور على نفس الـid.
 # بينزّل الـzips الأصلية من release quotes2-large-files، بيفكّها، بيرفع كل صورة
-# كأصل مستقل على release quotes-v1b، وبيطلع images-manifest-v1b.json (name + path + bytes).
+# كأصل مستقل على release quotes-v1b (ولحد 1000 أصل، والباقي على quotes-v1b-2)،
+# وبيطلع images-manifest-v1b.json (name + path + bytes). rerun آمن: بيتجاهل الموجود.
 name: quotes-v1b
 
 on:
@@ -23,6 +24,8 @@ jobs:
           set -e
           TAG=quotes-v1b
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "quotes v1b" --notes "صور الـ٢٠ مجلد القديمة، كل صورة أصل مستقل"
+          TAG2=quotes-v1b-2
+          gh release view "$TAG2" >/dev/null 2>&1 || gh release create "$TAG2" --title "quotes v1b (2)" --notes "بقية صور الـ٢٠ مجلد القديمة فوق حد 1000 أصل في quotes-v1b"
           mkdir -p dl ex
           RID=$(gh api "repos/$GH_REPO/releases/tags/$TAG" -q '.id' 2>/dev/null || true)
           if [ -n "$RID" ]; then
@@ -40,17 +43,22 @@ jobs:
           mp = json.loads(os.environ["MAP"])
           TAG = "quotes-v1b"
           BASE = "https://github.com/" + os.environ["GH_REPO"] + "/releases/download/quotes2-large-files/"
-          EXISTING = set()
-          try:
-              rid = subprocess.run(["gh","api","repos/"+os.environ["GH_REPO"]+"/releases/tags/"+TAG,"-q",".id"], capture_output=True, text=True).stdout.strip()
-              for pg in range(1, 30):
-                  r3 = subprocess.run(["gh","api","repos/"+os.environ["GH_REPO"]+"/releases/"+rid+"/assets?per_page=100&page="+str(pg),"-q",".[].name"], capture_output=True, text=True)
-                  names = [x for x in r3.stdout.split() if x]
-                  if not names: break
-                  EXISTING.update(names)
-          except Exception as e:
-              print("existing lookup failed", e, flush=True)
-          print("existing assets", len(EXISTING), flush=True)
+          def names_of(tag):
+              out = set()
+              try:
+                  rid = subprocess.run(["gh","api","repos/"+os.environ["GH_REPO"]+"/releases/tags/"+tag,"-q",".id"], capture_output=True, text=True).stdout.strip()
+                  for pg in range(1, 30):
+                      r3 = subprocess.run(["gh","api","repos/"+os.environ["GH_REPO"]+"/releases/"+rid+"/assets?per_page=100&page="+str(pg),"-q",".[].name"], capture_output=True, text=True)
+                      ns = [x for x in r3.stdout.split() if x]
+                      if not ns: break
+                      out.update(ns)
+              except Exception as e:
+                  print("lookup failed", tag, e, flush=True)
+              return out
+          n1 = len([n for n in names_of("quotes-v1b") if n.startswith("q-")])
+          EXISTING = names_of("quotes-v1b") | names_of("quotes-v1b-2")
+          TARGET = "quotes-v1b-2" if n1 >= 990 else "quotes-v1b"
+          print("existing assets", len(EXISTING), "in v1b", n1, "target", TARGET, flush=True)
           out = {"folders": []}
           for item in mp:
               fid, z = item["id"], item["zip"]
@@ -79,12 +87,24 @@ jobs:
                       cp = tmp / asset
                       cp.write_bytes(src.read_bytes())
                       batch.append(str(cp))
+                  ok = False
                   for attempt in range(3):
-                      r2 = subprocess.run(["gh", "release", "upload", TAG] + batch + ["--clobber"], capture_output=True, text=True)
+                      r2 = subprocess.run(["gh", "release", "upload", TARGET] + batch + ["--clobber"], capture_output=True, text=True)
                       if r2.returncode == 0:
+                          ok = True
                           break
-                      print("retry", fid, k, attempt, (r2.stderr or "")[:120], flush=True)
+                      print("retry", TARGET, fid, k, attempt, (r2.stderr or "")[:120], flush=True)
                       time.sleep(3)
+                  if not ok and TARGET != "quotes-v1b-2":
+                      print("falling back to quotes-v1b-2", fid, k, flush=True)
+                      for attempt in range(2):
+                          r2 = subprocess.run(["gh", "release", "upload", "quotes-v1b-2"] + batch + ["--clobber"], capture_output=True, text=True)
+                          if r2.returncode == 0:
+                              ok = True
+                              break
+                          time.sleep(3)
+                  if not ok:
+                      print("UPLOAD FAILED", fid, k, flush=True)
                   time.sleep(0.4)
               imgs = []
               for i, (asset, p, rel) in enumerate(rows, 1):
