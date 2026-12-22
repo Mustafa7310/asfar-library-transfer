@@ -1,4 +1,4 @@
-# يبني مانيفست لكل الصور المرفوعة في releases quotes-v2-1..5 (بدون تحميل صور).
+# مانيفست لكل الصور المرفوعة في releases quotes-v2-* (بدون تحميل صور).
 name: quotes-manifest
 
 on:
@@ -19,34 +19,58 @@ jobs:
         run: |
           mkdir -p out
           python3 - <<'PY2'
-          import json, os, subprocess
+          import json, os, subprocess, sys
 
           repo = os.environ["GH_REPO"]
-          def gh(*args):
-              r = subprocess.run(["gh"] + list(args), capture_output=True, text=True)
-              return r.stdout
 
-          rels = json.loads(gh("api", "repos/%s/releases?per_page=100" % repo) or "[]")
-          if isinstance(rels, dict):
-              rels = [rels]
+          def api(path):
+              r = subprocess.run(["gh","api",path], capture_output=True, text=True)
+              if r.returncode != 0:
+                  print("api fail", path, (r.stderr or "")[:160], flush=True)
+                  return None
+              try:
+                  return json.loads(r.stdout)
+              except Exception:
+                  return None
+
+          releases = []
+          for page in range(1, 4):
+              d = api("repos/%s/releases?per_page=100&page=%d" % (repo, page))
+              if not isinstance(d, list) or not d:
+                  break
+              releases.extend(d)
+
           folders = {}
-          for r in rels:
+          for r in releases:
               tag = r.get("tag_name", "")
               if not tag.startswith("quotes-v2-"):
                   continue
-              assets = json.loads(gh("api", "repos/%s/releases/%s/assets?per_page=100" % (repo, r["id"])) or "[]")
-              print(tag, len(assets), flush=True)
-              for a in assets:
-                  n = a["name"]
-                  if not n.startswith("q-"):
-                      continue
-                  fid, idx = n.split("-")[0], int(n.split("-")[1].split(".")[0])
-                  folders.setdefault(fid, []).append({"i": idx, "asset": n, "bytes": a["size"], "tag": tag})
+              rid = r.get("id")
+              count = 0
+              for page in range(1, 15):
+                  assets = api("repos/%s/releases/%s/assets?per_page=100&page=%d" % (repo, rid, page))
+                  if not isinstance(assets, list) or not assets:
+                      break
+                  for a in assets:
+                      n = a.get("name","")
+                      if not n.startswith("q-") or "-" not in n:
+                          continue
+                      try:
+                          fid = n.rsplit("-", 1)[0]
+                          idx = int(n.rsplit("-", 1)[1].split(".")[0])
+                      except Exception:
+                          continue
+                      folders.setdefault(fid, []).append({"i": idx, "asset": n, "bytes": a.get("size", 0), "tag": tag})
+                      count += 1
+              print(tag, count, flush=True)
+
           out = []
           for fid, imgs in folders.items():
               imgs.sort(key=lambda x: x["i"])
               out.append({"id": fid, "images": imgs})
           json.dump({"folders": out}, open("out/images-manifest-1.json","w"), ensure_ascii=False)
           print("folders", len(out), "images", sum(len(f["images"]) for f in out), flush=True)
-          subprocess.run(["gh","release","upload","quotes-v2-1","out/images-manifest-1.json","--clobber"], check=False)
+          r = subprocess.run(["gh","release","upload","quotes-v2-1","out/images-manifest-1.json","--clobber"],
+                             capture_output=True, text=True)
+          print("upload rc", r.returncode, (r.stderr or "")[:160], flush=True)
           PY2
