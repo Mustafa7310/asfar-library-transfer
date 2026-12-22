@@ -40,7 +40,7 @@ jobs:
               import time
               state["n"] += 1
               state["tag"] = "quotes-v2-%d" % state["n"]
-              state["count"] = 0
+              state["count"] = counts.get(state["tag"], 0)
               chk = subprocess.run(["gh","release","view",state["tag"]], capture_output=True, text=True)
               if chk.returncode == 0:
                   print("release", state["tag"], "already exists", flush=True)
@@ -78,6 +78,23 @@ jobs:
               for t, stem in staged:
                   imgs.append({"name": stem, "asset": t.name, "bytes": t.stat().st_size, "tag": state["tag"]})
 
+          # اجمع الموجود بالفعل عشان إعادة التشغيل تكمّل من غير ما تعيد الرفع
+          have = {}
+          counts = {}
+          rl = subprocess.run(["gh","release","list","--limit","50","--json","tagName,assets"],
+                              capture_output=True, text=True)
+          try:
+              for r in json.loads(rl.stdout or "[]"):
+                  tag = r.get("tagName","")
+                  if not tag.startswith("quotes-v2"):
+                      continue
+                  counts[tag] = len(r.get("assets") or [])
+                  for a in (r.get("assets") or []):
+                      have[a["name"]] = tag
+              print("existing assets", len(have), "per tag", counts, flush=True)
+          except Exception as e:
+              print("cannot list existing:", e, flush=True)
+
           out = []
           total = 0
           for m in man:
@@ -102,7 +119,12 @@ jobs:
               imgs = []
               staged = []
               for i, p in enumerate(files, 1):
-                  tgt = pathlib.Path("work") / ("%s-%04d%s" % (m["id"], i, p.suffix.lower()))
+                  nm = "%s-%04d%s" % (m["id"], i, p.suffix.lower())
+                  if nm in have:
+                      imgs.append({"name": p.stem, "asset": nm, "bytes": p.stat().st_size,
+                                   "tag": have[nm]})
+                      continue
+                  tgt = pathlib.Path("work") / nm
                   p.rename(tgt)
                   staged.append((tgt, p.stem))
                   if len(staged) >= 20:
