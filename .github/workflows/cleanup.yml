@@ -1,45 +1,32 @@
-# تنظيف مؤقت: مسح كل الـworkflows الانتقالية والـsecrets اللي كانت للترانسفير.
-# بيسيب epub-covers (شغال) ونفسه، وبعد ما يخلص امسحه.
+# تنظيف: مسح ملفات الـworkflows الانتقالية من الفرع (contents API) — بيسيب epub-covers.
 name: cleanup
 
 on:
   workflow_dispatch:
 
 permissions:
-  actions: write
-  contents: read
+  contents: write
 
 jobs:
   clean:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete temp workflows and transfer secrets
+      - name: Delete temp workflow files
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh api "repos/$GH_REPO/actions/workflows" --paginate -q '.workflows[] | "\(.id) \(.path)"' > /tmp/wf.txt
-          cat /tmp/wf.txt
-          while read id path; do
-            name=$(basename "$path")
-            if [ "$name" = "epub-covers.yml" ] || [ "$name" = "cleanup.yml" ]; then
-              echo "KEEP $name"
-              continue
-            fi
-            if gh api -X DELETE "repos/$GH_REPO/actions/workflows/$id" ; then
+          gh api "repos/$GH_REPO/contents/.github/workflows" --paginate -q '.[] | "\(.name) \(.sha)"' > /tmp/files.txt
+          cat /tmp/files.txt
+          while read name sha; do
+            case "$name" in
+              epub-covers.yml|cleanup.yml) echo "KEEP $name"; continue;;
+            esac
+            if gh api -X DELETE "repos/$GH_REPO/contents/.github/workflows/$name" -f message="cleanup: remove temp workflow $name" -f sha="$sha" ; then
               echo "DELETED $name"
             else
-              echo "FAILED $name $id"
+              echo "FAILED $name"
             fi
-          done < /tmp/wf.txt
-          for s in TELEGRAM_API_HASH TELEGRAM_API_ID BOT_TOKEN BOOKS_BOT_TOKEN; do
-            if gh api -X DELETE "repos/$GH_REPO/actions/secrets/$s" ; then
-              echo "SECRET_REMOVED $s"
-            else
-              echo "SECRET_FAILED $s"
-            fi
-          done
-          echo "--- remaining workflows ---"
-          gh api "repos/$GH_REPO/actions/workflows" --paginate -q '.workflows[].path'
-          echo "--- remaining secrets ---"
-          gh api "repos/$GH_REPO/actions/secrets" -q '.secrets[].name'
+          done < /tmp/files.txt
+          echo "--- remaining workflow files ---"
+          gh api "repos/$GH_REPO/contents/.github/workflows" --paginate -q '.[].name'
