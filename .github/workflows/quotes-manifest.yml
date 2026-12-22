@@ -1,0 +1,52 @@
+# يبني مانيفست لكل الصور المرفوعة في releases quotes-v2-1..5 (بدون تحميل صور).
+name: quotes-manifest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: List assets and upload manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out
+          python3 - <<'PY2'
+          import json, os, subprocess
+
+          repo = os.environ["GH_REPO"]
+          def gh(*args):
+              r = subprocess.run(["gh"] + list(args), capture_output=True, text=True)
+              return r.stdout
+
+          rels = json.loads(gh("api", "repos/%s/releases?per_page=100" % repo) or "[]")
+          if isinstance(rels, dict):
+              rels = [rels]
+          folders = {}
+          for r in rels:
+              tag = r.get("tag_name", "")
+              if not tag.startswith("quotes-v2-"):
+                  continue
+              assets = json.loads(gh("api", "repos/%s/releases/%s/assets?per_page=100" % (repo, r["id"])) or "[]")
+              print(tag, len(assets), flush=True)
+              for a in assets:
+                  n = a["name"]
+                  if not n.startswith("q-"):
+                      continue
+                  fid, idx = n.split("-")[0], int(n.split("-")[1].split(".")[0])
+                  folders.setdefault(fid, []).append({"i": idx, "asset": n, "bytes": a["size"], "tag": tag})
+          out = []
+          for fid, imgs in folders.items():
+              imgs.sort(key=lambda x: x["i"])
+              out.append({"id": fid, "images": imgs})
+          json.dump({"folders": out}, open("out/images-manifest-1.json","w"), ensure_ascii=False)
+          print("folders", len(out), "images", sum(len(f["images"]) for f in out), flush=True)
+          subprocess.run(["gh","release","upload","quotes-v2-1","out/images-manifest-1.json","--clobber"], check=False)
+          PY2
