@@ -16,8 +16,10 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq unar p7zip-full >/dev/null
-          which unar 7z || true
+          sudo apt-get install -y -qq unar p7zip-full libarchive-tools >/dev/null
+          curl -sSL -o rar.tgz https://www.rarlab.com/rar/rarlinux-x64-712.tar.gz && tar xzf rar.tgz || true
+          ls rar/unrar && ./rar/unrar 2>&1 | head -2 || true
+          which unar 7z bsdtar || true
 
       - name: Extract and upload images
         env:
@@ -64,10 +66,20 @@ jobs:
               d.mkdir(parents=True, exist_ok=True)
               rar = "work/%s.rar" % m["id"]
               subprocess.run(["curl","-sSL","-o",rar,m["url"]], check=True)
-              subprocess.run(["bash","-lc","unar -q -f -o '%s' '%s' >/dev/null 2>&1 || 7z x -y -o'%s' '%s' >/dev/null"
-                              % (d, rar, d, rar)], check=False)
-              files = sorted([p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in EXT],
-                             key=lambda p: p.name)
+              cmds = [
+                  "./rar/unrar x -o+ -y -idq '%s' '%s/' >/dev/null 2>&1" % (rar, d),
+                  "bsdtar -xf '%s' -C '%s' >/dev/null 2>&1" % (rar, d),
+                  "unar -q -f -o '%s' '%s' >/dev/null 2>&1" % (d, rar),
+                  "7z x -y -o'%s' '%s' >/dev/null 2>&1" % (d, rar),
+              ]
+              files = []
+              for c in cmds:
+                  subprocess.run(["bash","-lc",c], check=False)
+                  files = sorted([p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in EXT],
+                                 key=lambda p: p.name)
+                  if len(files) >= 0.95 * max(m.get("actual") or 0, 1):
+                      break
+              print("  extracted", len(files), "of expected", m.get("actual"), flush=True)
               imgs = []
               staged = []
               for i, p in enumerate(files, 1):
